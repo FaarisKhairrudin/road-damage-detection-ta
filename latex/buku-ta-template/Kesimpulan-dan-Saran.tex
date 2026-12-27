@@ -4,18 +4,15 @@
 
 \section{Kesimpulan}
 
-Bab ini memuat elaborasi dan rincian simpulan yang kemudian menjadi bagian abstraks. Simpulan ditarik dari hasil analisis secara komprehensif atas eksperimen yang telah dilakukan dan dinyatakan dalam bentuk narasi satu dua paragraf. Dalam Simpulan menggambarkan tingkat ketercapaian atas Tujuan Tugas Akhir yang telah dinyatakan dalam Bab 1.
+Pada uji sumber enam kelas di subset Asia N-RDD2024, rekonstruksi YOLO-RD memperoleh mAP@0,5 tertinggi sebesar 0,661. Pada evaluasi empat kelas kerusakan, pelatihan empat kelas menghasilkan mAP@0,5 lebih tinggi pada empat model dan AP@0,5 lubang lebih tinggi pada kelima model. Jumlah prediksi lubang yang bertumpang tindih dengan anotasi pengecoh berkisar satu hingga tiga per konfigurasi, dengan perubahan yang bervariasi antarmodel. Pada RTX 4070 SUPER, YOLO26n mencatat rata-rata estimasi kecepatan tertinggi sebesar 629,3 FPS. Model ini juga memiliki jumlah parameter dan kebutuhan operasi terendah, yaitu 2,38 juta parameter dan 5,3 GFLOPs, tetapi mAP@0,5 enam kelasnya paling rendah (0,625).
+
+Pada 307 citra jalan di Kabupaten Bandung, pengujian \textit{zero-shot} menggunakan bobot hasil pelatihan enam kelas. Nilai mAP@0,5 empat kelas menurun pada semua model. YOLOv12n mencatat skor target tertinggi (0,413) dan penurunan relatif terkecil (34,1\%) dari skor sumber 0,626. Perubahan peringkat menunjukkan pentingnya evaluasi pada citra jalan lokal.
 
 \section{Saran}
 
-Di dalam Saran, untuk pengembangan penelitian sebelumnya, pembuatan sistem disarankan untuk lebih xxx, sehingga tujuan dapat lebih tercapai. Alasannya :
-
-\begin{enumerate}[series=word32level0,label=\alph*.]
-
-\item Harus lebih mengidentifikasi masalah.
-
-\item Harus menyesuaikan dengan teknologi yang ada.
-
-\item Kelemahan-kelemahan yang terjadi.
-
+\begin{enumerate}[label=\alph*.]
+\item Gunakan beberapa \textit{seed} dengan pengaturan pelatihan yang disetarakan (seperti \textit{optimizer}, presisi pelatihan, dan skema inisialisasi bobot) agar selisih kinerja antararsitektur dapat diuji signifikansinya. Eksplorasi lanjutan juga perlu difokuskan pada peningkatan deteksi objek kecil dan ketepatan lokasi kotak untuk menekan rendahnya AP lubang (D40) serta kesenjangan antara mAP@0,5 dan mAP@0,5:0,95.
+\item Uji optimasi model (seperti kuantisasi atau ekspor \textit{runtime} inferensi) dan ukur latensi penuh dari akuisisi citra hingga keluaran deteksi langsung pada perangkat \textit{edge} atau \textit{mobile} sasaran. Langkah ini diperlukan untuk memvalidasi kelayakan penerapan nyata karena estimasi kecepatan pada GPU desktop belum menggambarkan kecepatan pada perangkat tersebut.
+\item Lakukan pengujian \textit{fine-tuning} bertahap atau \textit{domain adaptation} menggunakan citra jalan lokal agar penurunan kinerja pada skenario \textit{zero-shot} dapat dipulihkan, khususnya pada kelas lubang dan retak melintang. Pengumpulan data target juga perlu diperluas ke lebih banyak ruas jalan, ragam kondisi pencahayaan maupun cuaca, pemisahan data berbasis ruas jalan, serta melibatkan lebih dari satu anotator untuk mengukur kesepakatan anotasi.
+\item Perluas tugas deteksi dari sekadar lokalisasi \textit{bounding box} menjadi segmentasi area atau estimasi tingkat keparahan (\textit{severity}) kerusakan. Pengembangan ini melonggarkan batasan sistem agar hasil deteksi lebih informatif sebagai masukan prioritas pemeliharaan jalan.
 \end{enumerate}

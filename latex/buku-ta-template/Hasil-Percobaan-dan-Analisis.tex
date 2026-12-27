@@ -1,147 +1,208 @@
 \chapter{HASIL PERCOBAAN DAN ANALISIS}
 \label{bab:hasil-percobaan-dan-analisis}
 
-Bab ini menyajikan hasil pelaksanaan eksperimen yang dirancang pada Bab~\ref{bab:perancangan-sistem}. Pembahasan mencakup kinerja sumber, kebutuhan komputasi, perbandingan konfigurasi label, dan pengujian pada citra jalan Indonesia. Skenario, hasil numerik, dan analisis dipisahkan agar hubungan antara prosedur pengujian dan interpretasinya dapat ditelusuri. Seluruh nilai berasal dari eksperimen yang telah dilaksanakan.
+Bab ini menyajikan hasil perbandingan model pada data sumber, evaluasi efisiensi komputasi, dan pengujian generalisasi pada citra jalan Indonesia. Hasil dan analisis disajikan bersama pada setiap topik sesuai tiga skenario pada Bab~\ref{bab:perancangan-sistem}.
 
-\section{Skenario Percobaan}
-\subsection{Perbandingan deteksi dan efisiensi pada domain sumber}
-Skenario pertama membandingkan YOLOv8n, YOLOv12n, YOLO26n, rekonstruksi YOLOv8-PD, dan rekonstruksi YOLO-RD. Kelima model dilatih pada 6.777 citra sumber dengan enam kategori. Sebanyak 1.898 citra validasi digunakan untuk pemilihan bobot dan penghentian dini. Evaluasi akhir menggunakan 995 citra uji dengan 2.425 anotasi, sesuai Tabel~\ref{tab:pembagian}.
-
-Riwayat pelatihan digunakan untuk membaca perkembangan metrik validasi, epoch terbaik, dan durasi pelatihan. Hasil uji dilaporkan melalui presisi, \textit{recall}, mAP@0,5, mAP@0,5:0,95, serta F1 makro. AP per kelas melengkapi nilai agregat agar kelemahan kategori tertentu tidak tertutup oleh rata-rata. Parameter, GFLOPs, dan estimasi FPS digunakan untuk menilai kebutuhan komputasi.
-
-Analisis tambahan memisahkan data uji menurut negara sumber. Subset Tiongkok, Jepang, dan India masing-masing memuat 180, 705, dan 110 citra. Perbandingan menggunakan empat kategori kerusakan yang sama. Ketiga negara telah tercakup dalam pelatihan, sehingga pengujian ini merupakan evaluasi subkelompok sumber dan bukan pengujian pada negara yang belum pernah dilihat model.
-
-\subsection{Perbandingan pelatihan empat dan enam kelas}
-Skenario kedua membandingkan model utama dengan model yang dilatih setelah anotasi penutup saluran dan jalan bertambal dihapus. Citra serta pembagian datanya dipertahankan. Evaluasi kedua konfigurasi dibatasi pada D00, D10, D20, dan D40, dengan 2.035 anotasi uji. Dengan demikian, perubahan mAP tidak berasal dari perubahan jumlah kelas yang dirata-ratakan.
-
-Pemeriksaan tambahan menghitung kotak prediksi lubang yang bertumpang tindih dengan anotasi pengecoh. Ambang kepercayaan ditetapkan 0,25 dan ambang IoU 0,5, mengikuti protokol Bab~\ref{bab:perancangan-sistem}. Terdapat 390 anotasi pengecoh pada data uji, terdiri atas 321 penutup saluran dan 69 jalan bertambal. Keluaran pemeriksaan berupa jumlah kotak prediksi, bukan persentase objek yang salah diklasifikasikan.
-
-\subsection{Pengujian zero-shot pada citra jalan Indonesia}
-Skenario ketiga menerapkan bobot terbaik pelatihan enam kelas pada 307 citra target tanpa \textit{fine-tuning}. Seluruh citra dipertahankan, termasuk 39 citra tanpa anotasi objek. Perbandingan utama sumber dan target menggunakan empat kelas kerusakan. Pada target, keempat kelas tersebut memiliki 481 anotasi.
-
-Penurunan kinerja dihitung dalam poin persentase dan persentase relatif menggunakan Persamaan~\eqref{eq:gap-absolut} serta~\eqref{eq:gap-relatif}. Evaluasi tambahan menyertakan 21 anotasi jalan bertambal, sehingga mencakup lima kelas bersama. Hasil tambahan ini dipisahkan dari perbandingan utama. Penutup saluran tidak dinilai pada target karena tidak memiliki anotasi.
-
-Contoh prediksi target ditampilkan dengan ambang kepercayaan 0,25 untuk membantu pembacaan visual. Nilai ini berbeda dari ambang minimum 0,001 pada penghitungan AP. Karena itu, kotak yang terlihat pada contoh bukan seluruh prediksi yang membentuk kurva presisi--\textit{recall} dalam evaluasi AP.
-
-\section{Hasil Percobaan}
+\section{Hasil dan Analisis pada Data Sumber}
 \subsection{Perkembangan dan durasi pelatihan}
 \label{subsec:b4-pelatihan}
-Ringkasan pelatihan utama disajikan pada Tabel~\ref{tab:b4-pelatihan}. Epoch terbaik mengikuti puncak mAP@0,5:0,95 validasi dalam riwayat pelatihan dan sesuai dengan catatan pemilihan bobot pada eksperimen. Durasi diperoleh dari waktu kumulatif pada akhir riwayat masing-masing model.
+Ringkasan pelatihan utama disajikan pada Tabel~\ref{tab:b4-pelatihan}. Epoch terbaik ditentukan melalui mAP@0,5:0,95 validasi, sedangkan durasi diperoleh dari waktu kumulatif pada akhir pelatihan.
 \input{tabel/bab4-pelatihan}
-Tabel~\ref{tab:b4-pelatihan} menunjukkan bahwa seluruh pelatihan berhenti sebelum batas 300 epoch. Selisih epoch terbaik dan epoch akhir adalah 40 pada setiap model, sesuai konfigurasi penghentian dini. YOLOv8n menyelesaikan 148 epoch dalam 4,36 jam, sedangkan YOLO-RD menyelesaikan 278 epoch dalam 11,70 jam. Durasi tersebut mencakup proses pelatihan beserta validasi yang tercatat selama proses berjalan.
+Tabel~\ref{tab:b4-pelatihan} menunjukkan bahwa seluruh pelatihan berhenti sebelum batas 300 epoch, yaitu 40 epoch setelah epoch terbaik sesuai konfigurasi \textit{early stopping}. YOLOv8-PD dan YOLO-RD menjalani lebih banyak epoch dan memiliki durasi pelatihan lebih panjang daripada ketiga model bawaan. YOLOv8-PD menjalani 190 epoch dalam 6,32 jam dan YOLO-RD menjalani 278 epoch dalam 11,70 jam. Ketiga model bawaan menjalani 148--171 epoch dalam 4,36--5,28 jam. Durasi tersebut mencakup pelatihan dan validasi.
 
 Perkembangan metrik validasi disajikan pada Gambar~\ref{fig:b4-kurva}. Kedua panel menggunakan riwayat epoch asli tanpa penghalusan atau perpanjangan kurva setelah pelatihan berakhir.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{bab4-kurva-validasi.pdf}
-\caption{Perkembangan mAP validasi pada pelatihan enam kelas. Titik menandai epoch terbaik berdasarkan mAP@0,5:0,95 validasi.}
+\caption[Perkembangan mAP validasi pada pelatihan enam kelas.]{Perkembangan mAP validasi pada pelatihan enam kelas. Titik menandai epoch terbaik berdasarkan mAP@0,5:0,95 validasi.}
 \label{fig:b4-kurva}
 \end{figure}
-Gambar~\ref{fig:b4-kurva} memperlihatkan peningkatan metrik yang lebih besar pada bagian awal pelatihan, kemudian perubahan yang semakin kecil menjelang akhir. Model rekonstruksi memulai pelatihan dengan nilai validasi yang lebih rendah dan mencapai epoch terbaik lebih lambat. Kurva ini digunakan untuk menjelaskan proses pemilihan bobot, bukan menggantikan hasil pengujian akhir atau membuktikan terjadinya \textit{overfitting}.
+Gambar~\ref{fig:b4-kurva} memperlihatkan kenaikan mAP validasi yang lebih besar pada awal pelatihan. Kedua rekonstruksi memulai pelatihan dengan mAP validasi yang lebih rendah. YOLOv8-PD dan YOLO-RD mencapai mAP@0,5:0,95 validasi terbaik masing-masing pada epoch ke-150 dan ke-238. Ketiga model bawaan mencapai nilai terbaik pada rentang epoch 108--131.
 
-\subsection{Kinerja deteksi pada data uji sumber}
-Hasil agregat enam kelas disajikan pada Tabel~\ref{tab:b4-sumber}. Semua metrik dinyatakan pada skala nol sampai satu. Presisi dan \textit{recall} merupakan rata-rata kelas dari evaluator. F1 makro dirata-ratakan setelah F1 setiap kelas dihitung, bukan dari rata-rata presisi dan \textit{recall}.
+Pencapaian nilai validasi terbaik pada epoch yang lebih akhir mungkin berkaitan dengan \textit{partial weight transfer}. Kedua rekonstruksi memuat bobot pralatih YOLOv8n pada komponen yang kompatibel, sebagaimana dijelaskan pada Bab~\ref{bab:perancangan-sistem}. Pengaruh inisialisasi bobot terhadap perkembangan mAP dan durasi pelatihan belum diuji secara terpisah.
+
+\subsection{Kinerja agregat dan per kelas}
+Hasil agregat enam kelas disajikan pada Tabel~\ref{tab:b4-sumber}. Semua metrik dinyatakan pada skala nol sampai satu. Presisi dan \textit{recall} merupakan rata-rata kelas dari evaluator. F1 makro merupakan rata-rata F1 per kelas.
 \input{tabel/bab4-sumber}
 Tabel~\ref{tab:b4-sumber} menunjukkan bahwa YOLO-RD memperoleh mAP@0,5 tertinggi sebesar 0,661 serta F1 makro tertinggi sebesar 0,633. YOLOv12n memperoleh mAP@0,5 sebesar 0,654. Pada mAP@0,5:0,95, kedua model bernilai 0,371 setelah pembulatan tiga desimal. YOLOv8-PD memiliki presisi tertinggi sebesar 0,675, sedangkan \textit{recall} tertinggi diperoleh YOLO-RD sebesar 0,618.
 
-Rincian AP disajikan pada Tabel~\ref{tab:b4-kelas-sumber}. Identitas D00, D10, D20, D40, D70, dan D80 masing-masing merujuk pada retak memanjang, retak melintang, retak buaya, lubang, penutup saluran, dan jalan bertambal.
-\input{tabel/bab4-kelas-sumber}
-Tabel~\ref{tab:b4-kelas-sumber} menunjukkan bahwa penutup saluran memiliki AP@0,5 tertinggi pada setiap model, dengan rentang 0,819--0,845. Pada kelas lubang, nilainya berkisar 0,526--0,541. YOLOv8-PD mencapai AP lubang tertinggi, meskipun bukan pemilik mAP enam kelas tertinggi. Hasil ini memperlihatkan bahwa urutan model berdasarkan rata-rata tidak selalu sama dengan urutan pada satu kategori.
+Rincian AP per kelas divisualisasikan pada Gambar~\ref{fig:b4-kelas-sumber}. Identitas D00, D10, D20, D40, D70, dan D80 masing-masing merujuk pada retak memanjang, retak melintang, retak buaya, lubang, penutup saluran, dan jalan bertambal.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bab4-ap-sumber.pdf}
+\caption{AP@0,5 per kelas pada data uji sumber enam kelas.}
+\label{fig:b4-kelas-sumber}
+\end{figure}
+Gambar~\ref{fig:b4-kelas-sumber} menunjukkan bahwa penutup saluran memiliki AP@0,5 tertinggi pada kelima model, dengan rentang 0,819--0,845. Di antara empat kelas kerusakan utama, lubang memiliki AP@0,5 terendah pada kelima model, dengan rentang 0,526--0,541. Pada YOLO26n, AP jalan bertambal lebih rendah daripada AP lubang, yaitu 0,512 dan 0,538. YOLOv8-PD memperoleh AP lubang tertinggi, sedangkan YOLO-RD memperoleh mAP enam kelas tertinggi.
 
-\subsection{Kompleksitas dan kecepatan pemrosesan}
-Tabel~\ref{tab:b4-efisiensi} menyajikan kompleksitas model \textit{fused} pada masukan 640 piksel serta estimasi FPS sumber. Kompleksitas mengikuti penghitungan ulang \textit{checkpoint} akhir dengan Ultralytics 8.4.177. FPS mengikuti hasil validator pada RTX 4070 SUPER dan lingkungan pada Tabel~\ref{tab:lingkungan}.
-\input{tabel/bab4-efisiensi}
-Tabel~\ref{tab:b4-efisiensi} memperlihatkan bahwa YOLO26n memiliki parameter dan GFLOPs paling rendah, masing-masing 2,38 juta dan 5,3. Estimasi FPS tertinggi diperoleh YOLOv8-PD sebesar 368,4, diikuti YOLOv12n sebesar 319,3. YOLO-RD memiliki parameter serta GFLOPs tertinggi dan estimasi FPS terendah pada pengukuran ini.
+Peringkat AP lubang yang rendah juga dilaporkan dalam eksperimen YOLOv8-PD dan RDD-YOLO pada RDD2022~\cite{Zeng2024,Li2024}. Kedua studi membahas ukuran tampak yang kecil dan jumlah contoh latih yang relatif sedikit. Li dkk. juga menyoroti bentuk lubang yang tidak beraturan. Dalam data latih penelitian ini, median luas kotak anotasi lubang sekitar 0,51\% dari luas citra, terkecil di antara empat kelas kerusakan utama (Gambar~\ref{fig:luas-kotak}).
 
-FPS dihitung dari waktu prapemrosesan, inferensi, dan pascapemrosesan sebelum pembulatan. Karena itu, perhitungan ulang dari waktu milidetik yang telah dibulatkan pada log dapat menghasilkan sedikit perbedaan. Angka kecepatan eksperimen tambahan empat kelas tidak digabungkan dalam tabel ini karena sebagian evaluasinya menggunakan GPU dan versi perangkat lunak berbeda.
+Namun, ukuran kotak saja belum menjelaskan perbedaan AP antarkelas. Penutup saluran (D70) memiliki median luas kotak latih yang lebih kecil (0,30\%), tetapi AP@0,5 D70 justru tertinggi pada kelima model. Bentuk penutup saluran yang cenderung teratur dan batas lubang yang beragam mungkin turut memengaruhi kemudahan pengenalan objek~\cite{bucko2022computer,Li2024}. Pengaruh kedua ciri visual ini belum diuji secara terpisah.
 
-\subsection{Kinerja menurut negara sumber}
-Perbandingan negara disajikan pada Tabel~\ref{tab:b4-negara}. Rata-rata dibatasi pada empat kelas kerusakan untuk menghindari pengaruh perbedaan keberadaan kelas pengecoh. India tidak memiliki anotasi jalan bertambal dan hanya memiliki satu anotasi penutup saluran pada data uji.
-\input{tabel/bab4-negara}
-Tabel~\ref{tab:b4-negara} menunjukkan pola yang sama pada seluruh model: nilai tertinggi terdapat pada subset Tiongkok, disusul Jepang dan India. YOLOv8-PD mencapai nilai tertinggi pada Tiongkok sebesar 0,953. Pada Jepang, nilai tertinggi diperoleh YOLO-RD sebesar 0,587. YOLO26n memperoleh nilai tertinggi pada India sebesar 0,305, meskipun perbedaannya dengan YOLO-RD kecil pada pembulatan yang digunakan.
+Perbedaan mAP@0,5 dan mAP@0,5:0,95 juga menunjukkan pentingnya ketepatan lokasi kotak. Pada YOLO-RD, nilainya turun dari 0,661 menjadi 0,371 ketika digunakan rentang ambang IoU yang lebih ketat. Hasil ini memperlihatkan bahwa deteksi yang memenuhi ambang 0,5 belum selalu memenuhi ambang pencocokan lebih tinggi.
 
-Nilai gabungan sumber bukan rata-rata sederhana dari ketiga kolom tersebut. Evaluasi gabungan menghitung AP pada prediksi dan anotasi seluruh citra uji. Evaluasi per negara menghitung ulang AP pada masing-masing subset, yang memiliki komposisi citra dan objek berbeda.
+\subsection{Variasi kinerja menurut negara}
+Perbandingan negara divisualisasikan pada Gambar~\ref{fig:b4-negara}. Rata-rata dibatasi pada empat kelas kerusakan untuk menghindari pengaruh perbedaan keberadaan kelas pengecoh. India tidak memiliki anotasi jalan bertambal dan hanya memiliki satu anotasi penutup saluran pada data uji.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bab4-negara-bar.pdf}
+\caption[mAP@0,5 empat kelas kerusakan menurut negara sumber.]{mAP@0,5 empat kelas kerusakan menurut negara sumber. Jumlah citra uji dicantumkan pada setiap negara.}
+\label{fig:b4-negara}
+\end{figure}
+Gambar~\ref{fig:b4-negara} menunjukkan pola yang sama pada seluruh model: nilai tertinggi terdapat pada subset China, disusul Jepang dan India. YOLOv8-PD mencapai nilai tertinggi pada China sebesar 0,953. Pada Jepang, nilai tertinggi diperoleh YOLO-RD sebesar 0,587. YOLO26n memperoleh nilai tertinggi pada India sebesar 0,305, meskipun perbedaannya dengan YOLO-RD kecil pada pembulatan yang digunakan.
 
-\subsection{Hasil perbandingan konfigurasi label}
-Hasil skenario kedua dirangkum pada Tabel~\ref{tab:b4-ablasi}. Kolom mAP 6 dan mAP 4 menyatakan mAP@0,5 empat kelas kerusakan dari model yang dilatih pada enam dan empat kelas. Kolom $\Delta$ mAP merupakan nilai empat kelas dikurangi nilai enam kelas. Kolom kotak menyatakan jumlah prediksi lubang yang bertumpang tindih dengan anotasi pengecoh.
+Evaluasi per negara menghitung ulang AP pada masing-masing subset. Nilai gabungan sumber dihitung dari prediksi seluruh citra uji, sehingga turut mempertimbangkan komposisi objek pada ketiga negara.
+
+Jumlah data latih Jepang juga lebih banyak daripada China, tetapi tidak disertai nilai uji yang lebih tinggi. Karena komposisi objek serta karakteristik citra berbeda, hasil ini tidak mengisolasi pengaruh jumlah data latih.
+
+Distribusi anotasi seluruh pembagian data pada Gambar~\ref{fig:kelas-menurut-negara} menunjukkan variasi komposisi kelas antarsubset. Di India, retak melintang hanya memiliki 19 anotasi latih dan enam anotasi uji. Jumlah tersebut membatasi penilaian kategori itu. Rata-rata empat kelas memakai himpunan kategori yang sama, dengan komposisi adegan dan tingkat kesulitan yang dapat berbeda antarsubset.
+
+Contoh anotasi dan prediksi pada Gambar~\ref{fig:b4-contoh-negara} melengkapi perbandingan angka antarnegara. Prediksi tetap menampilkan enam kelas keluaran model. Singkatan Long, Trans, Allig, Poth, dan Patchy menunjukkan retak memanjang, retak melintang, retak buaya, lubang, dan jalan bertambal.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bab4-contoh-negara.png}
+\caption[Contoh anotasi dan prediksi pada data sumber.]{Anotasi acuan dan prediksi pada citra sumber terpilih. Baris menampilkan China, Jepang, dan India. Kolom menampilkan GT, YOLOv12n, YOLO-RD, dan YOLOv8-PD. Ambang tampilan 0,25.}
+\label{fig:b4-contoh-negara}
+\end{figure}
+Pada contoh China, ketiga model mendeteksi retak memanjang dan retak buaya. Pada contoh Jepang, sebagian retak beranotasi terlewat. Pada contoh India, kamera mengarah ke depan dan kap kendaraan terlihat di tepi bawah citra. Detail permukaan jalan tampak kurang tajam dan batas lubang di kiri bawah sulit dibedakan. Ketiga model melewatkan lubang tersebut pada ambang tampilan 0,25.
+
+Gambar~\ref{fig:b4-anotasi-tiga-negara} menampilkan tiga citra uji per negara dengan ketajaman (varians Laplacian) yang mendekati median tiap subset uji.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.92\linewidth,height=0.66\textheight,keepaspectratio]{bab4-anotasi-tiga-negara.pdf}
+\caption[Contoh anotasi pada tiga subset uji sumber.]{Contoh citra uji dari China, Jepang, dan India. Kotak menunjukkan anotasi acuan untuk kelas kerusakan utama yang terdapat pada tiap citra.}
+\label{fig:b4-anotasi-tiga-negara}
+\end{figure}
+Pada contoh China, kamera mengarah ke bawah sehingga tekstur aspal dan marka jalan terlihat jelas. Contoh Jepang memperlihatkan pandangan ke depan dengan bangunan dan vegetasi di tepi jalan. Pola retak buaya pada perkerasan dekat kamera masih terlihat.
+
+Pada contoh India, langit dan latar jauh mengisi porsi besar bidang pandang. Kap dan pantulan pada sebagian citra konsisten dengan perekaman dari dalam kendaraan. Detail retak tampak samar, terutama pada bagian jalan yang gelap. Kondisi ini dapat menyulitkan deteksi dan memberi konteks bagi mAP@0,5 India (0,284--0,305). Pengaruh sudut perekaman dan ketajaman citra terhadap selisih mAP belum diuji secara terpisah.
+
+\subsection{Perbandingan konfigurasi label}
+Perbandingan konfigurasi label dirangkum pada Tabel~\ref{tab:b4-ablasi}. Kedua konfigurasi dinilai pada empat kelas kerusakan yang sama. Subkolom menunjukkan jumlah kelas pada pelatihan. AP@0,5 untuk lubang jalan (D40) disajikan terpisah. Hitungan \textit{bounding box} prediksi lubang dengan \textit{overlap} menggunakan \textit{confidence score} $\geq0{,}25$ dan IoU $\geq0{,}5$ terhadap anotasi D70 atau D80.
 \input{tabel/bab4-ablasi}
-Tabel~\ref{tab:b4-ablasi} menunjukkan peningkatan mAP pada empat pasangan model setelah label pengecoh dihapus, sedangkan YOLO26n mengalami penurunan 0,0008. Perubahan terbesar terdapat pada YOLO-RD, dari 0,6331 menjadi 0,6511. Selisih dihitung sebelum pembulatan, sehingga pengurangan angka tampilan dapat berbeda pada digit terakhir.
+Tabel~\ref{tab:b4-ablasi} menunjukkan peningkatan mAP pada empat pasangan model setelah label pengecoh dihapus, sedangkan YOLO26n mengalami penurunan 0,0008. Perubahan terbesar terdapat pada YOLO-RD, dari 0,6331 menjadi 0,6511.
 
-Pada pemeriksaan tumpang tindih, setiap konfigurasi menghasilkan satu sampai tiga kotak prediksi lubang. Seluruh kotak yang memenuhi kriteria bertumpang tindih dengan penutup saluran; tidak ada yang memenuhi kriteria pada jalan bertambal. Perbedaan pasangan konfigurasi adalah nol atau satu kotak. Hasil ini tidak menunjukkan pola penurunan yang konsisten ketika kelas pengecoh ditambahkan.
+Pada data uji ini, AP@0,5 kelas lubang lebih tinggi pada kelima model yang dilatih dengan empat kelas. Kenaikan terbesar terlihat pada YOLO-RD, dari 0,5274 menjadi 0,5824. Pada YOLO26n, AP kelas lubang naik dari 0,5378 menjadi 0,5621 meskipun mAP empat kelasnya turun.
 
-\subsection{Hasil pengujian pada target Indonesia}
+Gambar~\ref{fig:b4-d40-tetap} membandingkan hasil deteksi lubang (D40) pada 995 citra uji dengan 312 anotasi lubang. Kedua konfigurasi menggunakan \textit{confidence score} $\geq 0{,}25$ dan IoU $\geq 0{,}5$.
+
+Setiap pasangan angka menunjukkan hasil pelatihan enam kelas di kiri dan empat kelas di kanan. Batang menunjukkan selisih ($\Delta$) hasil empat kelas terhadap enam kelas sebelum pembulatan. Selisih \textit{true positive} (TP) dan \textit{false positive} (FP) dinyatakan dalam jumlah kotak, sedangkan selisih F1 dinyatakan dalam poin persentase (pp).
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bab4-d40-ambang-tetap.pdf}
+\caption{Perbandingan TP, FP, dan F1 untuk deteksi lubang (D40).}
+\label{fig:b4-d40-tetap}
+\end{figure}
+Gambar~\ref{fig:b4-d40-tetap} memperlihatkan bahwa F1 D40 meningkat pada kelima model dengan pola perubahan TP dan FP yang berbeda. Kenaikan F1 terbesar terjadi pada YOLO-RD, dari 0,535 menjadi 0,571. Jumlah FP turun dari 96 menjadi 66, sedangkan TP naik dari 149 menjadi 151. Dengan demikian, peningkatan F1 YOLO-RD terutama berkaitan dengan kenaikan \textit{precision} (0,608 menjadi 0,696), sementara \textit{recall} hanya berubah dari 0,478 menjadi 0,484.
+
+Pada YOLOv12n, penurunan FP dari 97 menjadi 84 disertai kenaikan F1 meskipun jumlah TP turun dari 150 menjadi 148. Sebaliknya, YOLOv8-PD mendeteksi enam lubang lebih banyak dengan tambahan 13 FP. Kenaikan F1 D40 pada kelima model tidak selalu diikuti kenaikan F1 makro empat kelas. Perubahan F1 makro kurang dari satu poin persentase pada setiap pasangan, termasuk YOLO-RD yang naik dari 0,612 menjadi 0,617.
+
+Tabel~\ref{tab:b4-ablasi} mencatat satu hingga tiga prediksi lubang per konfigurasi yang bertumpang tindih dengan pengecoh. Seluruhnya bertumpang tindih dengan penutup saluran. Pada YOLO-RD, hitungan ini berubah dari tiga menjadi dua. Perubahan satu kotak tersebut belum menjelaskan penurunan 30 FP karena FP mencakup seluruh prediksi lubang tanpa pasangan D40 yang valid.
+
+\begin{samepage}
+Penyertaan D70 dan D80 mengurangi hitungan tumpang tindih pada dua model, menambahnya pada satu model, dan tidak mengubahnya pada dua model. Manfaat kedua label dalam mengurangi kesalahan tersebut belum konsisten. Perubahan jumlah kelas juga mengubah pembobotan dan tugas klasifikasi, sehingga selisih skor mencerminkan perbedaan konfigurasi pelatihan secara keseluruhan.
+\par
+\end{samepage}
+
+\section{Kompleksitas dan Kecepatan Pemrosesan}
+Tabel~\ref{tab:b4-efisiensi} menyajikan kompleksitas model \textit{fused} pada masukan 640 piksel serta estimasi FPS sumber. Penghitungan mengikuti protokol pada Bab~\ref{bab:perancangan-sistem}, dengan estimasi kecepatan pada RTX 4070 SUPER.
+\input{tabel/bab4-efisiensi}
+Tabel~\ref{tab:b4-efisiensi} memperlihatkan bahwa YOLO26n memiliki parameter dan GFLOPs paling rendah, masing-masing 2,38 juta dan 5,3. Rata-rata estimasi FPS tertinggi juga diperoleh YOLO26n sebesar 629,3, diikuti YOLOv8n sebesar 479,9. YOLO-RD memiliki parameter serta GFLOPs tertinggi dan estimasi FPS terendah pada pengukuran ini. Urutan kecepatan kelima model sama pada setiap putaran.
+
+Estimasi FPS merangkum waktu \textit{preprocessing}, inferensi, dan \textit{postprocessing}. Nilai pada tabel merupakan rata-rata dan simpangan baku dari lima putaran. Hubungan ketepatan, kecepatan, dan ukuran model ditunjukkan pada Gambar~\ref{fig:b4-map-fps}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bab4-map-fps.pdf}
+\caption[Keseimbangan mAP, estimasi FPS, dan jumlah parameter.]{Hubungan mAP@0,5 sumber enam kelas dan estimasi FPS pada RTX 4070 SUPER. Luas lingkaran sebanding dengan jumlah parameter model \textit{fused}. Garis mendatar menunjukkan simpangan baku FPS.}
+\label{fig:b4-map-fps}
+\end{figure}
+
+Gambar~\ref{fig:b4-map-fps} memperlihatkan bahwa keunggulan mAP@0,5 YOLO-RD atas YOLOv8n sebesar 0,013 disertai kenaikan jumlah parameter dari 3,01 menjadi 7,09 juta. Rata-rata estimasi kecepatannya turun dari 479,9 menjadi 256,9 FPS.
+
+YOLOv8-PD memiliki parameter dan GFLOPs lebih rendah daripada YOLOv8n, sejalan dengan orientasi efisiensi rancangannya~\cite{Zeng2024}. Nilai mAP@0,5 keduanya berdekatan, yaitu 0,646 dan 0,648. Namun, rata-rata estimasi FPS YOLOv8-PD lebih rendah, yaitu 440,1 berbanding 479,9. Hasil ini menunjukkan bahwa jumlah parameter dan operasi saja belum cukup untuk memperkirakan kecepatan pemrosesan. Sementara itu, estimasi FPS tertinggi pada YOLO26n disertai mAP@0,5 terendah, yaitu 0,625.
+
+Pada enam kelas sumber, mAP@0,5 YOLOv12n (0,654) terpaut sekitar 0,007 dari YOLO-RD (0,661). Dengan 2,56 juta parameter, YOLOv12n mencapai rata-rata estimasi 409,2 FPS. Dibandingkan dengan YOLO-RD, model ini menawarkan kecepatan lebih tinggi dengan selisih mAP yang kecil pada perangkat uji yang sama.
+
+\section{Generalisasi pada Target Indonesia}
+\subsection{Perbandingan kinerja lintas domain}
 \label{subsec:b4-target}
-Perbandingan utama lintas domain disajikan pada Tabel~\ref{tab:b4-transfer}. Bobot yang digunakan tetap berasal dari pelatihan enam kelas. Kolom sumber dan target hanya merata-ratakan AP D00, D10, D20, dan D40. Kolom selisih menggunakan satuan poin persentase (pp), sedangkan kolom turun menggunakan persentase relatif terhadap sumber.
-\input{tabel/bab4-transfer}
-Tabel~\ref{tab:b4-transfer} menunjukkan penurunan pada seluruh model. YOLOv12n memperoleh mAP target tertinggi sebesar 0,413 dan penurunan relatif terkecil sebesar 34,1\%. YOLO-RD berada pada urutan kedua di target dengan mAP 0,359, meskipun memiliki nilai sumber tertinggi. Dengan demikian, peringkat kinerja berubah setelah model diterapkan pada data target lokal.
+Perbandingan kinerja lintas domain disajikan pada Gambar~\ref{fig:b4-transfer}. Pada kedua domain, evaluasi menggunakan bobot hasil pelatihan enam kelas. mAP@0,5 dihitung dari AP empat kelas kerusakan, yaitu D00, D10, D20, dan D40. Garis menghubungkan nilai kedua domain untuk setiap model. Persentase di sisi kanan menunjukkan penurunan relatif terhadap sumber.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bab4-transfer-empat-kelas.pdf}
+\caption[Perbandingan mAP@0,5 empat kelas pada sumber dan target.]{Perbandingan mAP@0,5 sumber dan target pada empat kelas kerusakan yang sama. Persentase menunjukkan penurunan relatif dari sumber ke target.}
+\label{fig:b4-transfer}
+\end{figure}
+Gambar~\ref{fig:b4-transfer} menunjukkan penurunan mAP@0,5 pada seluruh model. YOLOv12n memperoleh skor target tertinggi (0,413) dan penurunan relatif terkecil dari skor sumber (0,626). Berdasarkan Persamaan~\eqref{eq:gap-absolut} dan~\eqref{eq:gap-relatif}, penurunan ini sebesar 21,38 poin persentase atau 34,1\% dari nilai sumber. Kedua selisih dihitung sebelum pembulatan skor. YOLO-RD yang unggul pada data sumber empat kelas (0,633) menempati urutan kedua pada target (0,359).
 
-Rincian AP target disajikan pada Tabel~\ref{tab:b4-kelas-target}. D80 ditampilkan untuk kelengkapan pembahasan permukaan jalan, tetapi tidak masuk rata-rata empat kelas pada Tabel~\ref{tab:b4-transfer}. Jumlah anotasi D00, D10, D20, D40, dan D80 masing-masing adalah 231, 132, 48, 70, dan 21.
-\input{tabel/bab4-kelas-target}
-Tabel~\ref{tab:b4-kelas-target} memperlihatkan bahwa YOLOv12n memperoleh AP tertinggi pada retak memanjang, retak buaya, dan lubang. Pada retak melintang, YOLO-RD memperoleh nilai tertinggi sebesar 0,275. Lubang menjadi kategori dengan AP rendah pada semua model, dengan rentang 0,107--0,260. Nilai jalan bertambal lebih rendah lagi, yaitu 0,036--0,075, pada jumlah anotasi target yang lebih sedikit.
+Pada evaluasi tanpa \textit{fine-tuning}, Xing dkk.~\cite{xing2026orthogonal} melaporkan penurunan mAP@0,5 YOLOv12n dari 0,554 pada RDD2022 menjadi 0,211 pada dataset target yang dilaporkan berasal dari Indonesia (34,3 poin persentase). Xue~dkk.~\cite{xue2026rpp} mencatat penurunan dari 0,6904 menjadi 0,6064 pada transfer RDD2022 ke citra drone UAV-PDD2023 (8,4 poin persentase). Perbedaan dataset dan prosedur evaluasi membatasi keterbandingan besarnya penurunan antarpengujian.
 
-Evaluasi tambahan lima kelas disajikan pada Tabel~\ref{tab:b4-lima-kelas}. Kedua domain menggunakan D00, D10, D20, D40, dan D80 agar himpunan kelas tetap sebanding.
-\input{tabel/bab4-lima-kelas}
-Tabel~\ref{tab:b4-lima-kelas} menunjukkan bahwa penyertaan jalan bertambal menurunkan rata-rata target pada seluruh model. YOLOv12n tetap berada pada urutan pertama dengan mAP 0,337 dan penurunan relatif 45,4\%. Angka tersebut merupakan hasil lima kelas, sehingga tidak menggantikan mAP empat kelas sebesar 0,413. Pemisahan kedua hasil menjaga konsistensi antara definisi metrik dan kesimpulan lintas domain.
+Gambar~\ref{fig:b4-kelas-target} merinci AP pada empat kelas kerusakan di domain target. Jumlah anotasi D00, D10, D20, dan D40 masing-masing adalah 231, 132, 48, dan 70.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bab4-ap-target-bar.pdf}
+\caption{AP@0,5 empat kelas kerusakan pada data target Indonesia.}
+\label{fig:b4-kelas-target}
+\end{figure}
+Pada Gambar~\ref{fig:b4-kelas-target}, YOLOv12n unggul pada D00, D20, dan D40. YOLO-RD memperoleh AP tertinggi pada D10 (0,275). AP lubang berkisar antara 0,107 dan 0,260. Kelas dengan AP terendah adalah D40 pada YOLOv8n, YOLOv8-PD, dan YOLO-RD serta D10 pada YOLOv12n dan YOLO26n.
 
-\section{Analisis}
-\subsection{Kinerja sumber dan perkembangan pelatihan}
-Hasil sumber menunjukkan keunggulan teramati YOLO-RD pada metrik agregat, tetapi keunggulan itu tidak berlaku pada semua kelas. AP lubangnya sebesar 0,527 lebih rendah daripada YOLOv8-PD sebesar 0,541. Oleh sebab itu, pemilihan model berdasarkan mAP enam kelas perlu disertai pemeriksaan kategori yang diprioritaskan. Untuk tugas yang khusus berfokus pada lubang, peringkat agregat saja belum memadai.
+Pada sumber, AP@0,5 lubang YOLOv12n dan YOLO-RD berdekatan, yaitu 0,535 dan 0,527 (Gambar~\ref{fig:b4-kelas-sumber}). Pada target, nilainya menjadi 0,260 dan 0,107. Selisih 0,153 pada D40 merupakan yang terbesar di antara empat kelas dan paling banyak menyumbang keunggulan mAP YOLOv12n pada target.
 
-Perbedaan mAP@0,5 dan mAP@0,5:0,95 juga menunjukkan pentingnya ketepatan lokasi kotak. Pada YOLO-RD, nilainya turun dari 0,661 menjadi 0,371 ketika digunakan rentang ambang IoU yang lebih ketat. Hasil ini memperlihatkan bahwa deteksi yang memenuhi ambang 0,5 belum selalu memenuhi ambang pencocokan lebih tinggi. Namun, kedua metrik tersebut tidak mengidentifikasi penyebab setiap kesalahan lokasi tanpa pemeriksaan prediksi lebih lanjut.
+Benedetti dan Bortolotto~\cite{benedetti2026bsdataset} menguji RT-DETR-L yang dilatih pada RDD2022. Pada eksperimen satu kelas tersebut, AP@0,5 lubang turun dari 0,678 pada data uji RDD2022 menjadi 0,286 pada BS Dataset di Italia (39,2 poin persentase).
 
-AP penutup saluran yang relatif tinggi tidak otomatis membuktikan keberhasilan label pengecoh dalam meningkatkan deteksi kerusakan. AP tersebut mengukur pengenalan kelas penutup saluran itu sendiri. Pengaruh konfigurasi label terhadap empat kelas kerusakan harus dibaca melalui pasangan eksperimen pada Tabel~\ref{tab:b4-ablasi}. Demikian pula, jumlah anotasi jalan bertambal yang sedikit merupakan konteks pembacaan hasil, bukan bukti bahwa ketimpangan menjadi satu-satunya penyebab AP rendah.
+\subsection{Karakteristik citra sumber dan target}
+Gambar~\ref{fig:b4-karakteristik-domain} membandingkan tampilan permukaan dan sudut perekaman pada tiga contoh citra dari setiap subset sumber dan target.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.60\textheight,keepaspectratio]{bab4-karakteristik-domain.png}
+\caption[\enspace Contoh tampilan citra sumber dan target.]{Contoh tampilan citra sumber dan target, masing-masing tiga citra per subset.}
+\label{fig:b4-karakteristik-domain}
+\end{figure}
+Bidang jalan pada contoh target lebih menonjol dibandingkan pada contoh India di panel yang sama. Contoh target dari Jalan Raya Bojongsoang dan sekitarnya memperlihatkan permukaan berwarna relatif terang dengan tekstur kasar dan banyak cekungan kecil yang tersebar. Retak tampak di antara pola permukaan tersebut, disertai lalu lintas dan bayangan pada sebagian citra. Cekungan kecil yang terlihat pada tekstur permukaan tidak serta-merta merupakan objek lubang D40 beranotasi. Pola latar ini menjadi konteks untuk menelaah prediksi lubang atau jalan bertambal yang muncul pada contoh target.
 
-Kurva pada Gambar~\ref{fig:b4-kurva} melengkapi hasil uji dengan menunjukkan perbedaan perkembangan validasi. Epoch terbaik YOLO-RD yang lebih lambat disertai durasi pelatihan lebih panjang. Akan tetapi, durasi dipengaruhi pula oleh jumlah epoch, kompleksitas, pengaturan AMP, dan inisialisasi bobot. Ketiga model bawaan menggunakan AMP, sedangkan kedua rekonstruksi menonaktifkannya pada pelatihan utama.
+Gambar tersebut mendukung adanya variasi tampilan perkerasan dan pengambilan gambar antardomain. Namun, citra yang ditampilkan merupakan contoh terpilih, sehingga tidak menyatakan bahwa seluruh permukaan pada suatu negara mempunyai karakteristik yang sama. Hubungan karakteristik ini dengan bentuk kesalahan dibahas melalui pasangan anotasi dan prediksi pada bagian berikutnya.
 
-Kedua rekonstruksi juga hanya memuat bagian bobot pralatih YOLOv8n yang kompatibel. Perbedaan ini dapat dipertimbangkan ketika membaca kurva awal dan biaya pelatihan, tetapi kontribusinya tidak diisolasi dalam eksperimen. Durasi lebih panjang tidak dapat ditafsirkan sebagai bukti bahwa suatu model belajar lebih baik atau memiliki generalisasi lebih kuat. Seluruh hasil merupakan pengamatan satu \textit{seed}, sehingga selisih kecil belum dinyatakan sebagai keunggulan yang konsisten pada pengulangan.
+Sebagai analisis pelengkap, fitur citra diproyeksikan ke dua dimensi menggunakan \textit{Uniform Manifold Approximation and Projection} (UMAP)~\cite{McInnes2018UMAP}. Fitur berdimensi 256 diambil dari layer 21 YOLOv8n enam kelas pada masukan 640 piksel, kemudian dinormalisasi L2. Proyeksi mencakup seluruh 995 citra uji sumber dan 307 citra target, dengan \texttt{n\_neighbors}=15, \texttt{min\_dist}=0,1, dan \textit{seed} 42.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bab4-umap-domain.pdf}
+\caption[\enspace Proyeksi UMAP fitur YOLOv8n pada citra sumber dan target.]{Proyeksi UMAP fitur YOLOv8n pada citra sumber dan target. Setiap titik mewakili satu citra. Warna dan bentuk penanda menunjukkan asal citra.}
+\label{fig:b4-umap}
+\end{figure}
+Gambar~\ref{fig:b4-umap} menunjukkan bahwa banyak citra target mengelompok pada bagian atas proyeksi, dengan sebagian tumpang tindih terhadap citra Jepang. Citra China membentuk kelompok yang lebih terpisah pada sisi kanan, sedangkan citra Jepang dan India juga memiliki area tumpang tindih. Pola ini memperlihatkan variasi representasi citra pada fitur model, tanpa menyiratkan pemisahan sempurna antara sumber dan target.
 
-\subsection{Keseimbangan ketepatan dan kebutuhan komputasi}
-Perbandingan Tabel~\ref{tab:b4-sumber} dengan Tabel~\ref{tab:b4-efisiensi} memperlihatkan beberapa pilihan sesuai prioritas penggunaan. YOLO-RD memberikan mAP sumber tertinggi, dengan kebutuhan parameter dan operasi terbesar. Dibandingkan YOLOv8n, selisih mAP@0,5 yang ditampilkan adalah sekitar 0,013. Peningkatan tersebut disertai pertambahan parameter dari 3,01 menjadi 7,09 juta dan penurunan estimasi FPS dari 219,7 menjadi 189,4.
+UMAP memvisualisasikan fitur seluruh citra dari satu model, sehingga tidak dibatasi menjadi empat kelas seperti metrik transfer. Posisi dan jarak pada proyeksi bersifat eksploratif. Pola pengelompokan tidak mengukur besarnya penurunan mAP maupun membuktikan bahwa tekstur permukaan menjadi penyebabnya.
 
-YOLOv8-PD menggunakan parameter lebih sedikit daripada YOLOv8n dan memberikan estimasi FPS tertinggi, dengan mAP sumber yang berdekatan. Hasil ini sejalan dengan orientasi efisiensi rancangan YOLOv8-PD~\cite{Zeng2024}, tetapi bukan verifikasi kesamaan hasil dengan publikasi asal. Model yang diuji merupakan rekonstruksi lokal dengan transfer bobot parsial. Nilai AP tidak dibandingkan langsung dengan penelitian lain yang memakai data serta protokol berbeda.
-
-YOLO26n memiliki GFLOPs paling rendah, tetapi tidak menghasilkan FPS tertinggi. Temuan ini menunjukkan bahwa estimasi jumlah operasi tidak dapat menggantikan pengukuran waktu pada perangkat tertentu. Perbandingan yang tersedia tidak memisahkan waktu setiap modul atau penyebab perbedaan pemanfaatan GPU. Dengan demikian, hasilnya cukup untuk mendeskripsikan hubungan kompleksitas dan kecepatan teramati, tanpa mengatribusikannya pada satu komponen arsitektur.
-
-YOLOv12n menempati posisi yang relevan ketika ketepatan sumber, kecepatan, dan hasil target dipertimbangkan bersama. Model ini menghasilkan mAP sumber 0,654, estimasi 319,3 FPS, serta mAP target empat kelas tertinggi. Namun, tidak dibentuk skor gabungan untuk menyatakan satu model paling baik pada semua kebutuhan. Pemilihan kandidat tetap bergantung pada kategori, data sasaran, dan keterbatasan perangkat yang digunakan.
-
-\subsection{Variasi sumber dan peran kelas pengecoh}
-Pola antarnegera pada Tabel~\ref{tab:b4-negara} menunjukkan bahwa nilai gabungan sumber belum menjelaskan seluruh variasi kinerja. Semua model memperoleh nilai yang lebih rendah pada India daripada pada Tiongkok. Jumlah data latih Jepang juga lebih banyak daripada Tiongkok, tetapi tidak disertai nilai uji yang lebih tinggi. Karena komposisi objek serta karakteristik citra berbeda, hasil ini tidak mengisolasi pengaruh jumlah data latih.
-
-Pembacaan per kelas pada subset kecil memerlukan kehati-hatian. Retak melintang pada India memiliki 19 anotasi latih dan enam anotasi uji. Jumlah tersebut membatasi kekuatan penilaian khusus kategori itu. Penggunaan empat kelas bersama menghilangkan perbedaan himpunan kategori dalam rata-rata, tetapi tidak menyamakan komposisi adegan atau tingkat kesulitan antarsubset.
-
-Perbandingan label tidak memperlihatkan manfaat yang konsisten dari penambahan D70 dan D80 bagi mAP empat kelas kerusakan. Empat model justru memperoleh nilai lebih tinggi setelah anotasi pengecoh dihapus. Hasil ini menjawab dugaan yang mendasari penelitian pada kondisi eksperimen yang digunakan, tanpa menyimpulkan bahwa anotasi pengecoh selalu tidak bermanfaat.
-
-Hitungan tumpang tindih memberikan informasi yang lebih terbatas daripada evaluasi AP. Selisih nol atau satu kotak antarpasangan belum memberikan bukti kuat tentang perubahan kesalahan deteksi. Tidak ditemukannya tumpang tindih pada jalan bertambal hanya berlaku pada ambang yang ditetapkan. Hasil tersebut tidak berarti bahwa seluruh prediksi lubang benar atau bahwa tidak ada kebingungan pada ambang lain.
-
-Penghilangan label juga mengubah pembobotan kelas dan tugas klasifikasi yang dipelajari. Selain itu, AMP pada kedua model rekonstruksi berbeda antara pelatihan utama dan eksperimen empat kelas. Karena itu, perubahan skor dibaca sebagai hasil perbandingan konfigurasi lengkap. Eksperimen ini belum memisahkan pengaruh label pengecoh dari seluruh faktor pelatihan lainnya secara kausal.
-
-\subsection{Generalisasi dan contoh kesalahan pada target}
-Perubahan peringkat sumber dan target menunjukkan bahwa pemilihan model hanya dari mAP sumber tidak cukup untuk menentukan kandidat terbaik pada citra jalan lokal. YOLO-RD memimpin evaluasi sumber, sedangkan YOLOv12n memimpin evaluasi target empat kelas. Meskipun demikian, YOLOv12n masih mengalami penurunan relatif sebesar 34,1\%. Keunggulannya bersifat relatif terhadap model pembanding pada target yang diuji, bukan bukti bahwa persoalan transfer domain telah terselesaikan.
-
-Perbandingan per kelas memperjelas ruang perbaikan. YOLOv12n mempertahankan AP retak memanjang sebesar 0,629 pada target, sedangkan AP lubangnya hanya 0,260. Model tersebut juga belum kuat pada jalan bertambal, dengan AP 0,036. Hasil ini menegaskan bahwa nilai rata-rata target yang lebih tinggi tidak menjamin seluruh jenis cacat permukaan dikenali dengan baik.
-
-Contoh visual pada Gambar~\ref{fig:b4-target} digunakan untuk menelaah bentuk kesalahan yang menyertai hasil kuantitatif. Gambar diambil dari visualisasi eksperimen target yang sama dengan paper. Kolom memperlihatkan anotasi acuan dan prediksi tiga model, sedangkan setiap baris menunjukkan satu citra.
+\subsection{Contoh deteksi dan kesalahan pada target}
+Gambar~\ref{fig:b4-target} membandingkan anotasi acuan dan prediksi tiga model pada empat citra target.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{bab4-contoh-target.png}
-\caption{Anotasi acuan dan prediksi pada empat citra target terpilih. Urutan kolom: GT, YOLOv12n, YOLO-RD, dan YOLOv8-PD; ambang tampilan 0,25.}
+\caption[\enspace Contoh anotasi dan prediksi pada data target.]{Anotasi acuan dan prediksi pada empat citra target terpilih. Kolom menampilkan GT, YOLOv12n, YOLO-RD, dan YOLOv8-PD secara berurutan. Ambang tampilan 0,25.}
 \label{fig:b4-target}
 \end{figure}
-Gambar~\ref{fig:b4-target} menampilkan dua contoh dengan kesalahan yang menonjol serta dua contoh dengan retak yang terdeteksi. Singkatan Long, Trans, Poth, dan Patchy pada kotak masing-masing menunjukkan retak memanjang, retak melintang, lubang, dan jalan bertambal. Prediksi tetap menampilkan kategori keluaran model enam kelas, sehingga label jalan bertambal dapat muncul meskipun tidak masuk metrik utama empat kelas.
+\begin{samepage}
+Pada baris pertama, dua model memprediksi jalan bertambal atau lubang pada citra tanpa anotasi. Pada baris kedua, retak melintang beranotasi tidak memperoleh prediksi yang sesuai dan muncul kotak lubang.
+\par
+\end{samepage}
 
-Pada baris pertama, citra tidak memiliki anotasi kerusakan. YOLOv12n menghasilkan prediksi jalan bertambal dan YOLOv8-PD menghasilkan prediksi lubang, sedangkan YOLO-RD tidak menampilkan kotak pada ambang yang digunakan. Pada baris kedua, YOLOv12n melewatkan retak melintang beranotasi. YOLO-RD menghasilkan kotak retak melintang kecil dengan lokasi yang tidak sesuai, sedangkan YOLOv8-PD memprediksi lubang.
+Pada dua citra teratas, permukaan jalan di sekitar Bojongsoang tampak kasar dan berbintik, menyerupai permukaan berpori. Tekstur ini tampak berbeda dari beberapa contoh perkerasan pada citra sumber di Gambar~\ref{fig:b4-karakteristik-domain}. Perbedaan tersebut mungkin memengaruhi fitur yang diekstraksi YOLO saat memproses citra target. Pada baris pertama, bintik dapat terbaca sebagai ciri kerusakan. Pada baris kedua, bintik dapat menyamarkan garis retak melintang.
 
-Pada baris ketiga, ketiga model mendeteksi retak memanjang, tetapi YOLOv8-PD menampilkan lebih dari satu kotak. Baris keempat memuat dua anotasi retak memanjang dan satu anotasi retak melintang. Prediksi menangkap retak tersebut, tetapi juga menampilkan kotak retak melintang tambahan. Contoh ini membantu membedakan objek terlewat, kekeliruan kategori, dan kotak tambahan; jumlah baris tidak mewakili frekuensi kesalahan pada seluruh target.
+Pada dua baris bawah, jalur retak lebih mudah diikuti secara visual. Ketiga model menampilkan kotak dengan kelas yang sesuai di sekitar retak beranotasi, meskipun beberapa kotak tambahan masih muncul.
 
-Perbedaan tampilan perkerasan, sudut pengambilan gambar, dan pencahayaan dapat menjadi konteks perubahan domain sebagaimana dibahas pada Bab~\ref{bab:tinjauan-pustaka}. Namun, eksperimen ini tidak mengubah faktor tersebut satu per satu. Penurunan mAP konsisten dengan adanya kesenjangan kinerja antardataset, tetapi tidak menentukan besarnya kontribusi tekstur, pencahayaan, atau lokasi. Kinerja transfer juga tidak dapat diatribusikan langsung kepada modul perhatian tanpa eksperimen yang mengisolasi modul itu.
+Dalam satu kali pelatihan, YOLO-RD memperoleh mAP@0,5 sumber tertinggi. YOLO26n mencatat rata-rata estimasi FPS tertinggi serta parameter dan GFLOPs terendah, tetapi mAP@0,5 sumbernya paling rendah. Untuk deteksi empat kelas kerusakan tanpa \textit{fine-tuning} pada ruas jalan yang diuji di Kabupaten Bandung, YOLOv12n menjadi kandidat utama dengan mAP@0,5 sebesar 0,413.
 
-\subsection{Keterkaitan hasil dan keterbatasan penelitian}
-Rumusan masalah pertama dijawab melalui hasil agregat dan per kelas pada sumber, disertai perbandingan konfigurasi label. YOLO-RD menghasilkan mAP enam kelas tertinggi pada pengujian ini. Penambahan label pengecoh tidak menunjukkan manfaat yang konsisten terhadap empat kelas kerusakan ataupun jumlah tumpang tindih yang diperiksa. Kedua temuan tersebut perlu dipisahkan karena mengukur aspek yang berbeda.
+\section{Keterbatasan Penelitian}
+Setiap konfigurasi menggunakan satu \textit{seed}. Variasi antarulangan dan signifikansi statistik selisih skor belum diuji. Perbedaan kapasitas, inisialisasi bobot, dan pengaturan pelatihan membatasi penilaian pengaruh arsitektur secara terpisah. Kedua rekonstruksi menggunakan penyesuaian pada Bab~\ref{bab:perancangan-sistem}.
 
-Rumusan masalah kedua dijawab oleh perbandingan parameter, GFLOPs, dan estimasi FPS. YOLO26n paling kecil menurut parameter dan GFLOPs, sedangkan YOLOv8-PD memiliki estimasi FPS tertinggi. Rumusan masalah ketiga dijawab oleh penurunan kinerja seluruh model dan perubahan peringkat pada target. YOLOv12n memberikan hasil transfer tertinggi pada empat kelas kerusakan yang sama.
+\begin{samepage}
+Pembagian data per citra belum menjamin pemisahan ruas jalan. Pada subset India, pemeriksaan visual menemukan contoh adegan serupa pada citra latih dan uji. Dampaknya terhadap AP belum diukur.
+\par
+\end{samepage}
 
-Kekuatan kesimpulan dibatasi oleh satu \textit{seed}, perbedaan kapasitas, transfer bobot pralatih, AMP, dan implementasi rekonstruksi. Pengaturan otomatis optimizer juga tidak menjamin seluruh model memiliki konfigurasi efektif identik. Oleh sebab itu, perbedaan skor tidak dinyatakan signifikan secara statistik dan tidak diperlakukan sebagai pengaruh murni satu komponen arsitektur.
+\begin{samepage}
+Target terbatas pada lokasi di Kabupaten Bandung dengan satu anotator, tanpa pengukuran kesepakatan antarpenilai maupun kemiripan antarbingkai video. Hasilnya menggambarkan pengujian lokal dan belum mewakili seluruh jalan Indonesia. Contoh visual menjelaskan bentuk kesalahan, sedangkan frekuensinya perlu dinilai dari seluruh prediksi.
+\par
+\end{samepage}
 
-Data target mencakup lokasi terbatas di Kabupaten Bandung dan dianotasi oleh satu orang tanpa pengukuran kesepakatan antar-anotator. Citra berasal dari video, sedangkan tingkat kemiripan antarbingkai belum diukur dalam analisis ini. Hasil pada 307 citra tersebut tidak digeneralisasi sebagai kinerja seluruh jalan Indonesia. Evaluasi yang lebih luas diperlukan untuk menilai kestabilan peringkat pada lokasi dan kondisi perekaman lain.
-
-F1 yang dilaporkan mengikuti titik operasi hasil optimasi kurva pada bagian data yang dievaluasi. Nilainya tidak mewakili ambang penerapan yang telah ditetapkan dari validasi sumber. Estimasi FPS juga berasal dari validator pada GPU desktop, bukan pengujian aplikasi jalan secara langsung. Batas-batas ini menjadi dasar penarikan kesimpulan dan saran pengembangan pada bab berikutnya.
+Ambang F1 makro enam kelas dipilih dari kurva rerata F1 pada data uji. Hasilnya dapat berbeda pada ambang yang digunakan dalam penerapan. Estimasi FPS terbatas pada pengujian dengan satu GPU desktop dan \textit{batch size} 16, serta belum mencakup akuisisi video serta pemrosesan dalam aplikasi.

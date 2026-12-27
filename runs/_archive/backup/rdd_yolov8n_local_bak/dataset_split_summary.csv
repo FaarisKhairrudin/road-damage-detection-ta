@@ -1,0 +1,4 @@
+split,images,labels,objects,missing_label_files,extra_label_files
+train,6777,6777,17092,0,0
+val,1898,1898,4773,0,0
+test,995,995,2425,0,0

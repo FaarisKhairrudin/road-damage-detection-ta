@@ -1,4 +1,124 @@
 \HalamanAwal{LAMPIRAN}
-Lampiran dapat berisi kode sumber, tabel-tabel yang diperlukan dalam penelitian tetapi kurang relevan untuk dimasukkan dalam bab-bab Tugas Akhir.
+\begingroup
+\newcommand{\BagianLampiran}[2]{%
+  \phantomsection\section*{Lampiran #1. #2}%
+  \addcontentsline{toc}{section}{Lampiran #1. #2}%
+  \setcounter{table}{0}\setcounter{figure}{0}%
+  \renewcommand{\thetable}{#1.\arabic{table}}%
+  \renewcommand{\thefigure}{#1.\arabic{figure}}}
+\newcommand{\FormatData}{\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}}
+\newcommand{\KepalaMetrik}{%
+  \rowcolor{black}\HeaderTabel{Model}&\HeaderTabel{Kelas}&\HeaderTabel{Anotasi}&%
+  \HeaderTabel{P}&\HeaderTabel{R}&\HeaderTabel{F1}&\HeaderTabel{AP@0,5}&%
+  \HeaderTabel{AP@0,5:0,95}\\\hline}
+\newcommand{\RepoTA}{https://github.com/FaarisKhairrudin/road-damage-detection}
 
-% Tambahkan lampiran di sini; contoh judul: \section*{Lampiran A. Kode Sumber}
+\BagianLampiran{A}{Repositori dan implementasi penelitian}
+Kode sumber, konfigurasi eksperimen, dan hasil evaluasi dapat diakses melalui tautan atau kode QR berikut.
+
+\begin{center}
+\href{\RepoTA}{\includegraphics[width=3.4cm]{lampiran-repositori.png}}\\
+{\fontsize{10}{13}\selectfont\url{https://github.com/FaarisKhairrudin/road-damage-detection}}
+\end{center}
+
+Tabel~\ref{tab:lamp-repo} menunjukkan lokasi berkas yang berkaitan dengan metode pada Bab~III dan hasil pengujian pada Bab~IV.
+\begin{table}[H]
+\centering
+\caption{Berkas dan direktori utama dalam repositori.}
+\label{tab:lamp-repo}
+\FormatData
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{|l|>{\raggedright\arraybackslash}X|}\hline
+\rowcolor{black}\HeaderTabel{Lokasi}&\HeaderTabel{Isi}\\\hline
+\texttt{configs/experiments/} & Konfigurasi pelatihan empat dan enam kelas.\\\hline
+\texttt{data/splits/} & Daftar nama berkas citra untuk setiap pembagian data.\\\hline
+\texttt{src/models/} & Rekonstruksi YOLOv8-PD dan YOLO-RD.\\\hline
+\texttt{src/losses.py} & Penerapan \textit{class weighting} pada komponen klasifikasi.\\\hline
+\texttt{notebooks/} & Eksplorasi dataset dan analisis hasil pengujian.\\\hline
+\texttt{results/metrics/raw/} & Metrik per kelas pada data uji sumber dan target.\\\hline
+\texttt{scripts/generate\_figures.py} & Penyusunan tabel agregat dan grafik dari berkas CSV.\\\hline
+\texttt{docs/REPRODUCIBILITY.md} & Asal hasil eksperimen dan petunjuk reproduksi.\\\hline
+\end{tabularx}
+\end{table}
+
+\clearpage
+\BagianLampiran{B}{Hasil pengujian per kelas}
+Tabel~\ref{tab:lamp-sumber} melengkapi Gambar~\ref{fig:b4-kelas-sumber} dengan hasil pengujian pada 995 citra sumber. Kolom P dan R menyatakan \textit{precision} dan \textit{recall}. Jumlah anotasi menunjukkan banyaknya objek acuan untuk setiap kelas.
+\begin{table}[H]
+\centering
+\caption{Metrik enam kelas pada data uji sumber.}
+\label{tab:lamp-sumber}
+\FormatData
+\begin{tabularx}{\linewidth}{|l|c|r|*{4}{>{\raggedleft\arraybackslash}X|}r|}\hline
+\KepalaMetrik
+\input{tabel/lampiran-sumber}\\\hline
+\end{tabularx}
+\end{table}
+Nilai P, R, dan F1 mengikuti ambang yang dipilih evaluator dari kurva rerata F1. F1 makro pada Tabel~\ref{tab:b4-sumber} dihitung dari keenam nilai F1 per model sebelum pembulatan.
+
+\clearpage
+\subsection*{Pengujian pada data target Indonesia}
+Tabel~\ref{tab:lamp-target} merinci hasil pada Gambar~\ref{fig:b4-kelas-target}. Kelima model menggunakan bobot hasil pelatihan enam kelas tanpa \textit{fine-tuning}. Pengujian mencakup seluruh 307 citra target, termasuk 39 citra tanpa anotasi.
+\begin{table}[H]
+\centering
+\caption{Metrik empat kelas kerusakan pada data target Indonesia.}
+\label{tab:lamp-target}
+\FormatData
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{|l|c|r|*{4}{>{\raggedleft\arraybackslash}X|}r|}\hline
+\KepalaMetrik
+\input{tabel/lampiran-target}\\\hline
+\end{tabularx}
+\end{table}
+
+Keempat kelas kerusakan mencakup 481 anotasi. Perhitungan mAP untuk perbandingan lintas domain pada Gambar~\ref{fig:b4-transfer} memberi bobot yang sama pada setiap kelas. Kelas penutup saluran (D70) tidak memiliki anotasi acuan pada data target sehingga AP kelas tersebut tidak dihitung.
+
+\clearpage
+\setlength{\intextsep}{5pt}
+\BagianLampiran{C}{Evaluasi pada ambang tetap}
+Tabel~\ref{tab:lamp-f1} membandingkan pelatihan enam dan empat kelas pada 995 citra uji sumber dengan \textit{confidence score} $\geq 0{,}25$ dan IoU $\geq 0{,}5$. Kolom \textit{Latih} menyatakan jumlah kelas pelatihan.
+\begin{table}[H]
+\centering
+\caption{F1 per kelas dan F1 makro pada empat kelas kerusakan.}
+\label{tab:lamp-f1}
+\FormatData
+\begin{tabularx}{\linewidth}{|l|c|*{4}{>{\raggedleft\arraybackslash}X|}r|r|}\hline
+\rowcolor{black}\HeaderTabel{Model}&\HeaderTabel{Latih}&\HeaderTabel{D00}&\HeaderTabel{D10}&\HeaderTabel{D20}&\HeaderTabel{D40}&\HeaderTabel{F1 makro}&\HeaderTabel{$\Delta$ (pp)}\\\hline
+\input{tabel/lampiran-f1}\\\hline
+\end{tabularx}
+\end{table}
+Kolom $\Delta$ menunjukkan selisih F1 makro pelatihan empat kelas terhadap enam kelas dalam poin persentase (pp), dihitung sebelum pembulatan. Pada YOLO26n, F1 D40 meningkat, sedangkan F1 makro turun 0,18 pp.
+
+Tabel~\ref{tab:lamp-d40} melengkapi Gambar~\ref{fig:b4-d40-tetap} dengan jumlah lubang yang terlewat (FN), \textit{precision} (P), dan \textit{recall} (R).
+\begin{table}[H]
+\centering
+\caption{Hasil deteksi lubang (D40) pada ambang tetap.}
+\label{tab:lamp-d40}
+\FormatData
+\begin{tabularx}{\linewidth}{|l|c|*{4}{>{\raggedleft\arraybackslash}X|}r|r|}\hline
+\rowcolor{black}\HeaderTabel{Model}&\HeaderTabel{Latih}&\HeaderTabel{TP}&\HeaderTabel{FP}&\HeaderTabel{FN}&\HeaderTabel{P}&\HeaderTabel{R}&\HeaderTabel{F1}\\\hline
+\input{tabel/lampiran-d40}\\\hline
+\end{tabularx}
+\end{table}
+Jumlah TP dan FN selalu 312 sesuai jumlah anotasi lubang. Perbedaan ambang prediksi menjelaskan selisih F1 D40 dengan Tabel~\ref{tab:lamp-sumber}.
+
+\clearpage
+\newcommand{\GrafikLatih}[5]{%
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{lampiran-kurva-#1.pdf}
+  \caption{Kurva pelatihan dan validasi #2 pada enam kelas.}
+  \label{fig:lamp-#1}
+  \end{figure}%
+  Garis putus-putus pada Gambar~\ref{fig:lamp-#1} menandai \textit{epoch} ke-#3 dari #4 \textit{epoch}, saat mAP@0,5:0,95 validasi mencapai nilai tertinggi sebesar~#5.\par}
+\BagianLampiran{D}{Kurva pelatihan dan validasi enam kelas}
+\GrafikLatih{yolov8n}{YOLOv8n}{108}{148}{0,366}
+\clearpage
+\GrafikLatih{yolov12n}{YOLOv12n}{110}{150}{0,369}
+\clearpage
+\GrafikLatih{yolov26n}{YOLO26n}{131}{171}{0,360}
+\clearpage
+\GrafikLatih{yolov8-pd}{YOLOv8-PD}{150}{190}{0,367}
+\clearpage
+\GrafikLatih{yolo-rd}{YOLO-RD}{238}{278}{0,375}
+\endgroup

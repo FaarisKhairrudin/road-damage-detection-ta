@@ -1,14 +1,8 @@
 \HalamanAwal{ABSTRAK}
 \begingroup\fontsize{11}{20.13}\selectfont
 
-\textbf{\uline{Permasalahan.}} [Jelaskan masalah, latar belakang, serta masukan dan keluaran penelitian secara singkat.]
+Pada citra jalan, penutup saluran dan jalan bertambal dapat menyerupai lubang. Perbedaan karakteristik citra antarlokasi juga dapat menurunkan kinerja detektor. Penelitian ini membandingkan lima model YOLO untuk deteksi kerusakan jalan berdasarkan ketepatan deteksi, efisiensi komputasi, dan generalisasi lintas domain. YOLOv8n, YOLOv12n, YOLO26n, serta rekonstruksi \mbox{YOLOv8-PD} dan \mbox{YOLO-RD} dilatih pada subset Asia \mbox{N-RDD2024} dengan dua konfigurasi label. Konfigurasi pertama mencakup empat kelas kerusakan jalan, sedangkan konfigurasi kedua menambahkan kelas penutup saluran dan jalan bertambal. Pengujian \textit{zero-shot} pada 307 citra jalan di Kabupaten Bandung menggunakan bobot hasil pelatihan enam kelas tanpa \textit{fine-tuning}. Pada uji sumber enam kelas, \mbox{YOLO-RD} memperoleh mAP@0,5 tertinggi (0,661) dan YOLO26n mencatat rata-rata estimasi kecepatan tertinggi (629,3~FPS pada RTX 4070 SUPER). Pada evaluasi empat kelas kerusakan, pelatihan empat kelas menghasilkan mAP@0,5 lebih tinggi pada empat model dan AP@0,5 lubang lebih tinggi pada kelima model dibandingkan dengan pelatihan enam kelas. Dalam pengujian lintas domain, \mbox{YOLO-RD} memperoleh mAP@0,5 empat kelas tertinggi pada data sumber (0,633). Pada data target, kinerja seluruh model menurun. YOLOv12n memperoleh skor tertinggi (0,413) dan penurunan relatif terkecil (34,1\% dari skor sumber 0,626). Perubahan peringkat ini menunjukkan pentingnya pengujian pada citra jalan lokal dalam pemilihan model.
 
-\textbf{\uline{Tujuan.}} [Jelaskan alasan penelitian penting dan kesenjangan yang hendak diselesaikan.]
-
-\textbf{\uline{Metode.}} [Uraikan pendekatan, data, dan tahapan utama penyelesaian masalah.]
-
-\textbf{\uline{Hasil dan kesimpulan.}} [Tuliskan hasil utama, kesimpulan, dan kontribusi setelah penelitian selesai.]
-
-\textbf{Kata kunci:} [kata kunci pertama]; [kata kunci kedua]; [kata kunci ketiga]; [kata kunci keempat].
+\textbf{Kata kunci:} deteksi kerusakan jalan, YOLO, generalisasi lintas domain, \textit{zero-shot}, lubang jalan.
 
 \par\endgroup

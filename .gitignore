@@ -63,7 +63,8 @@ latex/**/*.synctex.gz
 latex/**/*.synctex(busy)
 
 # Generated PDFs (rebuild via compile.sh)
-latex/**/hasil/
+latex/**/hasil/*
+!latex/buku-ta-template/hasil/Draft_Sidang_Faaris Khairrudin.pdf
 docs/proposal.pdf
 
 # Agent/runtime state (local only)

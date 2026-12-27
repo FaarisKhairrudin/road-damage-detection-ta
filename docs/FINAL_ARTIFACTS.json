@@ -129,7 +129,20 @@
     "submission_source": "latex/ISRITI-submission/main.tex",
     "submitted_pdf": "latex/ISRITI-submission/hasil/ISRITI_Review_Anonymous_Layout_Revised.pdf",
     "submitted_pdf_sha256": "8e00e6dea660c80b9ef28d942d6b9a27358950e42c7cfce6e0ce8b7873f7a690",
-    "reverted_discussion_archive": "latex/ISRITI-submission/build/archived-architecture-discussion-2026-11-13"
+    "reverted_discussion_archive": "latex/ISRITI-submission/build/archived-architecture-discussion-2026-11-13",
+    "architecture_draft": "latex/ISRITI-submission/hasil/ISRITI_Review_Anonymous_Architecture_Draft.pdf",
+    "architecture_draft_label_indonesia": "latex/ISRITI-submission/hasil/ISRITI_Architecture_Draft_Label_Indonesia.pdf",
+    "architecture_draft_source": "latex/ISRITI-submission/review-architecture.tex",
+    "architecture_draft_compile": "latex/ISRITI-submission/compile-review-architecture.sh",
+    "architecture_draft_sha256": "6e0a04d794adaa933965f0729722d4b779b048c33208a93c93f007ebfac24dd5",
+    "architecture_draft_status": "Local anonymous six-page draft; architecture figure page 2, Table I page 3, Table II in IV.B and III in IV.C on page 4, Table IV in IV.D on page 5; unassigned target-dataset name removed at user request; not uploaded.",
+    "architecture_draft_verification": "latex/ISRITI-submission/build/architecture-draft/verification.json",
+    "architecture_draft_bibliography": "latex/ISRITI-submission/references-architecture.bib",
+    "architecture_draft_layout_check": "latex/ISRITI-submission/check-table-layout.py",
+    "book_pdf": "latex/buku-ta-template/hasil/Template_Buku_TA_FIF.pdf",
+    "book_preview_pdf": "latex/buku-ta-template/hasil/Bab_I-III_Buku_TA.pdf",
+    "book_pre_revision_checkpoint": "latex/buku-ta-template/build/revisi-komparatif/manifest.json",
+    "book_editorial_verification": "latex/buku-ta-template/build/revisi-komparatif/qa/verification.json"
   },
   "legacy_domain_visualization": {
     "archive": "runs/_archive/indonesia_v2/domain_viz",
@@ -162,5 +175,190 @@
     "provenance": "runs/rdd_yolov8n_local/evaluation/domain_viz_v4/provenance.json",
     "figures": "docs/figures/domain_v4",
     "note": "Verified on RTX 3050; 995 source and 307 frozen V4 images. Exploration only, no retraining; V2 archive retained."
+  },
+  "architecture_visuals": {
+    "yolo_rd": {
+      "status": "User-selected edited PNG active; previous SVG/PDF preserved unchanged; not inserted into manuscript",
+      "source_yaml": "code/models/yolo-rd.yaml",
+      "scale": "n",
+      "producer": "scripts/paper/thesis_yolo_rd_architecture.py",
+      "png": "latex/buku-ta-template/gambar/arsitektur_yolo_rd_yaml.png",
+      "pdf": "latex/buku-ta-template/gambar/arsitektur_yolo_rd_yaml.pdf",
+      "svg": "latex/buku-ta-template/gambar/arsitektur_yolo_rd_yaml.svg",
+      "graph": "docs/figures/architectures/yolo_rd_graph.json",
+      "notes": "docs/figures/architectures/README.md",
+      "scope": "34 YAML layers; 41 connections; local nano implementation; single WTHead depicted at three scales",
+      "png_origin": "User-provided edited PNG, copied without resampling; differs visually from preserved vectors",
+      "asset_manifest": "docs/figures/architectures/yolo_rd_assets.json"
+    },
+    "book_detection_flow": {
+      "png": "latex/buku-ta-template/gambar/rancangan_implementasi.png",
+      "png_origin": "latex/skripsi-telkom/gambar/rancangan_implementasi.png",
+      "status": "Figure 3.8 in section 3.3. Conceptual YOLOv8 detection flow from image input to final detection.",
+      "sha256": "a4c80a52e82a26eb48c3fc47d0ae73428f6d59e7b269e5a7863775213ab41ca8",
+      "source": "latex/buku-ta-template/Perancangan-Sistem.tex",
+      "label": "fig:alur-deteksi-yolov8",
+      "preservation_manifest": "latex/buku-ta-template/build/diagram-alur-deteksi/manifest.json",
+      "verification": "latex/buku-ta-template/build/diagram-alur-deteksi/verification.json"
+    },
+    "book_split_architectures": {
+      "source": "latex/buku-ta-template/Perancangan-Sistem.tex",
+      "preview": "latex/buku-ta-template/hasil/Arsitektur_Opsi_B.pdf",
+      "preservation_manifest": "latex/buku-ta-template/build/arsitektur-tanpa-tabel/manifest.json",
+      "verification": "latex/buku-ta-template/build/arsitektur-tanpa-tabel/qa/verification.json",
+      "pd": {
+        "png": "latex/buku-ta-template/gambar/arsitektur_yolo_pd.png",
+        "sha256": "11899038087882944abdf4fea7081f21ee1ffc92ae7177ba565250c0af9976e3",
+        "figure": "3.9",
+        "label": "fig:arsitektur-pd"
+      },
+      "rd": {
+        "png": "latex/buku-ta-template/gambar/arsitektur_yolo_rd.png",
+        "sha256": "ed5eec4b89e26db93af509491de4da3c869b50c3ccba6ce5df4a0d8342154eea",
+        "figure": "3.10",
+        "label": "fig:arsitektur-rd"
+      }
+    },
+    "book_comparison": {
+      "png": "latex/buku-ta-template/gambar/arsitektur_perbandingan.png",
+      "status": "Superseded composite kept unchanged. The current layout uses separate diagrams in Section 3.3.1.",
+      "sha256": "67bd8270862aedffbf214ccc05683a6be38a18ca40be223afc5e9800e0adbaf9",
+      "source": "latex/buku-ta-template/Perancangan-Sistem.tex",
+      "label": "fig:perbandingan-arsitektur",
+      "preservation_manifest": "latex/buku-ta-template/build/arsitektur-perbandingan/tanpa-paragraf-panel/manifest.json",
+      "verification": "latex/buku-ta-template/build/arsitektur-perbandingan/tanpa-paragraf-panel/verification.json"
+    }
+  },
+  "thesis_annotation_distribution": {
+    "producer": "scripts/paper/thesis_bab3_distribution.py",
+    "figure": "latex/buku-ta-template/gambar/bab3-distribusi-anotasi.pdf",
+    "label": "fig:distribusi-anotasi",
+    "scope": "Figure 3.3. Counts of the six source classes by train, validation and test split before validator deduplication.",
+    "provenance": "latex/buku-ta-template/build/revisi-visualisasi-bab3/bab3-distribusi-anotasi.json",
+    "preservation_manifest": "latex/buku-ta-template/build/revisi-visualisasi-bab3/manifest.json",
+    "verification": "latex/buku-ta-template/build/revisi-visualisasi-bab3/qa/verification.json"
+  },
+  "thesis_target_annotation_distribution": {
+    "producer": "scripts/paper/thesis_bab3_distribution.py",
+    "figure": "latex/buku-ta-template/gambar/bab3-anotasi-target.pdf",
+    "label": "fig:distribusi-anotasi-target",
+    "scope": "Figure 3.6. Raw annotation counts by category in the final 307-image target dataset, including D80.",
+    "provenance": "latex/buku-ta-template/build/revisi-visualisasi-bab3/bab3-anotasi-target.json",
+    "preservation_manifest": "latex/buku-ta-template/build/revisi-visualisasi-bab3/manifest.json",
+    "verification": "latex/buku-ta-template/build/revisi-visualisasi-bab3/qa/verification.json"
+  },
+  "thesis_pothole_and_eda_revision": {
+    "producer": "scripts/paper/thesis_bab3_eda.py",
+    "classes_by_country": "latex/buku-ta-template/gambar/bab3-kelas-menurut-negara.pdf",
+    "country_plot_provenance": "latex/buku-ta-template/build/revisi-visualisasi-bab3/bab3-kelas-menurut-negara.json",
+    "train_box_area": "latex/buku-ta-template/gambar/bab3-luas-kotak.pdf",
+    "eda_provenance": "latex/buku-ta-template/build/revisi-d40-dan-eda/eda-data.json",
+    "bibliography_keys_added": ["bucko2022computer", "xing2026orthogonal", "xue2026rpp", "benedetti2026bsdataset"],
+    "scope": "Chapters I to IV link pothole detection difficulty, the label experiment and cross-domain findings. Figures 3.4 and 3.5 show all-split class counts by country and training box areas, respectively.",
+    "preservation_manifest": "latex/buku-ta-template/build/revisi-d40-dan-eda/manifest.json",
+    "verification": "latex/buku-ta-template/build/revisi-d40-dan-eda/qa/verification.json"
+  },
+  "thesis_pothole_fixed_threshold": {
+    "comparison_figure": "latex/buku-ta-template/gambar/bab4-d40-ambang-tetap.pdf",
+    "comparison_plot_data": "latex/buku-ta-template/build/revisi-komparatif/plot-data.json",
+    "comparison_renderer": "latex/buku-ta-template/build/revisi-komparatif/plot_d40.py",
+    "scope": "Book Sections 3.6.1 and 4.1.4. Source-test D40 F1 and common four-class macro F1 from stored predictions at confidence >=0.25 and matching IoU >=0.50, for both training regimes.",
+    "provenance": "latex/buku-ta-template/build/f1-lubang/score-data.json",
+    "scoring_script": "latex/buku-ta-template/build/f1-lubang/score_predictions.py",
+    "preservation_manifest": "latex/buku-ta-template/build/f1-lubang/manifest.json",
+    "verification": "latex/buku-ta-template/build/f1-lubang/qa/verification.json"
+  },
+  "thesis_results_visuals": {
+    "producer": "scripts/paper/thesis_bab4_visuals.py",
+    "input_report": "runs/rdd_yolov8n_local/evaluation/final_report",
+    "source_per_class": "latex/buku-ta-template/gambar/bab4-ap-sumber.pdf",
+    "country_four_class": "latex/buku-ta-template/gambar/bab4-negara-bar.pdf",
+    "target_per_class": "latex/buku-ta-template/gambar/bab4-ap-target-bar.pdf",
+    "target_per_class_scope": "AP@0.5 for D00, D10, D20 and D40 from the six-class checkpoint target runs. The five-class table and results are retained in the source tree and final report.",
+    "target_plot_provenance": "latex/buku-ta-template/build/transfer-empat-kelas/plot-data.json",
+    "target_plot_preservation": "latex/buku-ta-template/build/transfer-empat-kelas/manifest.json",
+    "target_plot_verification": "latex/buku-ta-template/build/transfer-empat-kelas/qa/verification.json",
+    "source_efficiency_bubble": "latex/buku-ta-template/gambar/bab4-map-fps.pdf",
+    "provenance": "latex/buku-ta-template/build/bab4-visuals/plot-data.json",
+    "preservation_manifest": "latex/buku-ta-template/build/bab4-visuals/bar-chart/manifest.json",
+    "verification": "latex/buku-ta-template/build/bab4-visuals/bar-chart/qa/verification.json",
+    "scope": "Book Bab IV presentation only: one source AP heatmap, country/target bar charts, existing bubble area proportional to fused parameters; no new training/evaluation.",
+    "bar_chart_provenance": "latex/buku-ta-template/build/bab4-visuals/bar-chart/plot-data.json"
+  },
+  "thesis_qualitative_analysis": {
+    "chapter": "latex/buku-ta-template/Hasil-Percobaan-dan-Analisis.tex",
+    "structure": "Integrated results and discussion by source experiment, efficiency, target generalization, then limitations.",
+    "source_prediction_panel": "latex/buku-ta-template/gambar/bab4-contoh-negara.png",
+    "source_prediction_origin": "latex/ISRITI-submission/gambar/paper_fig_country_examples.png",
+    "domain_sample_panel": "latex/buku-ta-template/gambar/bab4-karakteristik-domain.png",
+    "domain_sample_origin": "latex/ISRITI-submission/gambar/paper_figD4_domains.png",
+    "target_prediction_panel": "latex/buku-ta-template/gambar/bab4-contoh-target.png",
+    "four_class_transfer_plot": "latex/buku-ta-template/gambar/bab4-transfer-empat-kelas.pdf",
+    "umap_plot": "latex/buku-ta-template/gambar/bab4-umap-domain.pdf",
+    "producer": "scripts/paper/thesis_bab4_domain_visuals.py",
+    "provenance": "latex/buku-ta-template/build/bab4-kualitatif/plot-data.json",
+    "preservation_manifest": "latex/buku-ta-template/build/bab4-kualitatif/manifest.json",
+    "verification": "latex/buku-ta-template/build/bab4-kualitatif/qa/verification.json",
+    "scope": "Book Bab IV uses four tables and twelve figures. The four-class transfer plot replaces the displayed table. ISRITI panels are reused, and UMAP uses the verified 995+307 V4 coordinates."
+  },
+  "thesis_source_annotation_examples": {
+    "scope": "Book Figure 4.5 in §4.1.3. Three distinct test images per source country, with native annotations for the four principal damage classes. Selection uses archived image statistics and excludes frames in the earlier prediction and domain panels.",
+    "producer": "scripts/paper/thesis_bab4_source_examples.py",
+    "figure": "latex/buku-ta-template/gambar/bab4-anotasi-tiga-negara.pdf",
+    "label": "fig:b4-anotasi-tiga-negara",
+    "provenance": "latex/buku-ta-template/build/contoh-anotasi-negara/provenance.json",
+    "preservation_manifest": "latex/buku-ta-template/build/tanpa-titik-koma-dan-warna-anotasi/manifest.json",
+    "verification": "latex/buku-ta-template/build/tanpa-titik-koma-dan-warna-anotasi/qa/verification.json"
+  },
+  "thesis_references": {
+    "bibliography": "latex/buku-ta-template/References.bib",
+    "module_source_audit": "docs/references/module_sources.md",
+    "old_cited_count": 17,
+    "full_cited_count": 28,
+    "preview_bab123_cited_count": 27,
+    "added_unique_works": 11,
+    "scope": "Concise module provenance/theory and citations in BabII–III; original records, figures, equations, datasets/runs and BabIV source preserved.",
+    "preservation_manifest": "latex/buku-ta-template/build/referensi-modul/manifest.json",
+    "verification": "latex/buku-ta-template/build/referensi-modul/qa/verification.json"
+  },
+  "thesis_appendices": {
+    "source": "latex/buku-ta-template/Lampiran.tex",
+    "book_pdf": "latex/buku-ta-template/hasil/Template_Buku_TA_FIF.pdf",
+    "excerpt_pdf": "latex/buku-ta-template/hasil/Lampiran_TA.pdf",
+    "printed_pages": [
+      57,
+      65
+    ],
+    "scope": "A public repository, B six-class source and four-class target metrics, C fixed-threshold F1 and D40 on source, D portrait six-panel vector plots from the five final six-class training CSVs.",
+    "repository_commit": "3a694567858e71b2f4b9f8d7494803c2caf0ed76",
+    "sources": "latex/buku-ta-template/build/lampiran-final/sources.json",
+    "preservation_manifest": "latex/buku-ta-template/build/lampiran-ringkas/manifest.json",
+    "verification": "latex/buku-ta-template/build/lampiran-ringkas/qa/verification.json",
+    "training_plot_generator": "scripts/paper/thesis_appendix_training.py",
+    "training_plot_data": "latex/buku-ta-template/build/lampiran-portrait/curves.json",
+    "training_plots": [
+      "latex/buku-ta-template/gambar/lampiran-kurva-yolov8n.pdf",
+      "latex/buku-ta-template/gambar/lampiran-kurva-yolov12n.pdf",
+      "latex/buku-ta-template/gambar/lampiran-kurva-yolov26n.pdf",
+      "latex/buku-ta-template/gambar/lampiran-kurva-yolov8-pd.pdf",
+      "latex/buku-ta-template/gambar/lampiran-kurva-yolo-rd.pdf"
+    ]
+  },
+  "thesis_abstracts": {
+    "indonesian": "latex/buku-ta-template/Abstrak-Indo.tex",
+    "english": "latex/buku-ta-template/Abstract.tex",
+    "excerpt_pdf": "latex/buku-ta-template/hasil/Abstrak_TA.pdf",
+    "printed_pages": [
+      "iv",
+      "v"
+    ],
+    "preservation_manifest": "latex/buku-ta-template/build/abstrak-konfigurasi/manifest.json",
+    "verification": "latex/buku-ta-template/build/abstrak-konfigurasi/qa/verification.json"
+  },
+  "thesis_defense_bundle": {
+    "output": "latex/buku-ta-template/hasil/Buku_TA_dengan_Surat_Sidang_Faaris_Khairrudin.pdf",
+    "source_book": "latex/buku-ta-template/hasil/Template_Buku_TA_FIF.pdf",
+    "source_letter": "SURAT PERNYATAAN SIDANG TUGAS AKHIR - Faaris.pdf",
+    "verification": "latex/buku-ta-template/build/gabungan-surat-sidang/qa/verification.json"
   }
 }

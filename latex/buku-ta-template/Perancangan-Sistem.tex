@@ -1,77 +1,46 @@
 \chapter{PERANCANGAN SISTEM}
 \label{bab:perancangan-sistem}
 
-Bab ini menjelaskan pelaksanaan penelitian berdasarkan data, implementasi, dan konfigurasi eksperimen yang tersedia. Sistem yang dirancang merupakan alur eksperimen deteksi objek. Masukannya adalah citra jalan dan anotasi, sedangkan keluarannya berupa model terlatih, prediksi, serta metrik evaluasi.
+Penelitian menggunakan eksperimen komparatif terhadap lima model deteksi kerusakan jalan. Pelaksanaannya mencakup eksplorasi data, penerapan arsitektur, pelatihan, serta evaluasi sumber dan generalisasi pada citra jalan Indonesia.
 
-\section{Desain Perancangan Sistem}
-Penelitian menggunakan desain komparatif dengan tiga fokus yang mengikuti rumusan masalah. Fokus pertama adalah kinerja deteksi pada domain sumber beserta perbandingan penggunaan kelas pengecoh. Fokus kedua adalah keseimbangan ketepatan dan kebutuhan komputasi. Fokus ketiga adalah kemampuan generalisasi pada citra jalan Indonesia tanpa pelatihan ulang.
+\section{Eksplorasi Data}
+Eksplorasi data (\textit{exploratory data analysis}/EDA) dimulai dengan menelaah asal citra dan contoh anotasi, kemudian dilanjutkan dengan pemeriksaan distribusi kelas dan ukuran objek. Distribusi kelas menjadi dasar stratifikasi pembagian data dan \textit{class weighting}. Luas relatif \textit{bounding box} memberikan gambaran tentang variasi ukuran objek yang tampak pada citra.
 
-Lima model dibandingkan pada pembagian data sumber yang sama. Data latih digunakan untuk pembaruan parameter dan perhitungan bobot kelas. Data validasi digunakan untuk pemantauan, penghentian dini, dan pemilihan \textit{checkpoint}. Data uji sumber digunakan untuk pelaporan kinerja akhir. Data target digunakan hanya untuk pengujian lintas domain, tanpa pembaruan bobot model.
+\subsection{Akuisisi dataset}
+Penelitian menggunakan data sekunder untuk pelatihan dan evaluasi sumber serta data primer untuk pengujian lintas domain. Data sekunder berasal dari bagian beranotasi publik pada subset Asia N-RDD2024 yang mencakup India, China, dan Jepang~\cite{kaya2024nrdd2024}. Dari 10.395 citra awal, penyaringan mempertahankan anotasi D00, D10, D20, D40, D70, dan D80. Hasilnya mencakup 9.670 citra yang masing-masing memuat sedikitnya satu objek dari salah satu kelas tersebut.
 
-Rancangan mempertahankan tujuan proposal, dengan beberapa penyesuaian sesuai pelaksanaan. Model modifikasi direalisasikan sebagai rekonstruksi YOLOv8-PD dan YOLO-RD. Penanganan ketimpangan menggunakan pembobotan jumlah efektif sampel. Pengujian target mencakup seluruh model, sehingga peringkat sumber dan target dapat diperiksa bersama. Jumlah data target yang dievaluasi adalah 307 citra, berbeda dari target pengumpulan minimal 500 citra pada proposal.
+Data primer dikumpulkan melalui perekaman menggunakan ponsel Android yang diarahkan ke jalan pada resolusi 1080p. Perekaman dilakukan pada kedua arah perjalanan, terutama di Jalan Raya Bojongsoang serta jalan sekitarnya di Kabupaten Bandung. Satu bingkai diambil setiap detik dari rekaman video. Pemilihan bingkai mempertimbangkan kejelasan tampilan permukaan jalan. Pada bingkai yang memuat kerusakan, pola retak atau batas lubang perlu terlihat cukup jelas untuk dikenali.
 
-\section{Diagram Blok}
-Alur pemrosesan sumber dan target ditunjukkan pada Gambar~\ref{fig:alur-penelitian}. Jalur target menggunakan model yang telah dipilih melalui validasi sumber.
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{methodology_workflow.png}
-\caption{Alur eksperimen komparatif dan pengujian lintas domain.}
-\label{fig:alur-penelitian}
-\end{figure}
-Gambar~\ref{fig:alur-penelitian} membedakan jalur data sekunder untuk pelatihan dari data primer untuk evaluasi \textit{zero-shot}. Pada jalur data primer, akuisisi diikuti anotasi sebelum evaluasi. Jalur pemodelan memasok bobot terbaik berdasarkan validasi sumber, tanpa pembaruan bobot pada target. Kelompok \textit{custom/modified} pada diagram merujuk pada rekonstruksi YOLOv8-PD dan YOLO-RD. Rasio 70:20:10 merupakan proporsi rencana; jumlah aktual dijelaskan pada bagian pembagian data.
+\begin{samepage}
+Satu anotator menandai lokasi dan kategori objek menggunakan \textit{bounding box} di Roboflow. Penentuan kategori D00, D10, D20, dan D40 mengacu pada definisi kerusakan dalam RDD2022~\cite{Arya2024846}. Kategori jalan bertambal (D80) mengacu pada N-RDD2024~\cite{kaya2024nrdd2024} dan mencakup tambalan yang aus atau memiliki batas tidak teratur. Citra dipotong pada bagian tengah menjadi $640\times640$ piksel.
+\par
+\end{samepage}
 
-Evaluasi sumber mencakup ketepatan deteksi dan efisiensi komputasi. Eksperimen empat kelas menjadi analisis tambahan pada domain sumber, sedangkan pengujian target menggunakan bobot pelatihan utama enam kelas. Perbandingan lintas domain dirangkum pada empat kelas kerusakan yang sama.
-
-\section{Fungsi dan Fitur}
-Alur eksperimen menyediakan fungsi penyiapan data, pelatihan, evaluasi, dan pemeriksaan prediksi. Penyiapan data mencakup penyaringan kelas serta penyelarasan identitas kategori. Pelatihan menghasilkan bobot setiap model dengan pencatatan argumen dan perkembangan metrik. Evaluasi menghasilkan metrik agregat, metrik per kelas, serta ringkasan waktu pemrosesan.
-
-Pemeriksaan prediksi digunakan untuk membaca contoh deteksi benar, objek terlewat, dan prediksi yang tidak sesuai anotasi. Analisis tambahan membandingkan pelatihan empat dan enam kelas serta menghitung prediksi lubang yang bertumpang tindih dengan anotasi pengecoh. Keluaran tersebut mendukung interpretasi hasil, tetapi contoh visual tidak diperlakukan sebagai ukuran frekuensi kesalahan seluruh dataset.
-
-\section{Desain Perangkat Keras dan Lunak}
-Implementasi menggunakan Python, PyTorch, dan kerangka Ultralytics. Model rekonstruksi menggunakan modul tambahan yang didaftarkan pada pemuat arsitektur Ultralytics. Anotasi target dikelola menggunakan Roboflow. Lingkungan pengukuran kecepatan sumber dirangkum pada Tabel~\ref{tab:lingkungan}.
-\begin{table}[H]
-\centering
-\caption{Lingkungan evaluasi untuk pengukuran kecepatan sumber.}
-\label{tab:lingkungan}
-\begin{tabularx}{\linewidth}{|l|X|}\hline
-\rowcolor{black}\HeaderTabel{Komponen}&\HeaderTabel{Konfigurasi tercatat}\\\hline
-GPU & NVIDIA GeForce RTX 4070 SUPER, memori 12 GB\\\hline
-Python & 3.12.3\\\hline
-PyTorch dan CUDA & PyTorch 2.5.1; CUDA 12.1\\\hline
-Ultralytics & 8.4.108\\\hline
-Ukuran masukan & 640 piksel\\\hline
-Data pengukuran & Data uji sumber, 995 citra\\\hline
-\end{tabularx}
-\end{table}
-Tabel~\ref{tab:lingkungan} mengikuti log evaluasi sumber yang menjadi dasar estimasi FPS. Konfigurasi tersebut tidak digeneralisasi sebagai lingkungan seluruh eksperimen tambahan. Penghitungan ulang kompleksitas model menggunakan Ultralytics 8.4.177 dan dipisahkan dari pengukuran waktu yang tercatat pada versi 8.4.108.
-
-\section{Data dan Prapemrosesan}
-\subsection{Akuisisi dan seleksi data sumber}
-Data sekunder berasal dari N-RDD2024~\cite{kaya2024nrdd2024}. Sesuai eksplorasi pada proposal, subset Asia awal berjumlah 10.395 citra. Penyaringan mempertahankan citra yang memiliki sedikitnya satu objek dari enam kelas penelitian dan menghasilkan 9.670 citra. Anotasi di luar kategori tersebut tidak digunakan dalam pelatihan.
-
-Distribusi citra sumber terdiri atas 6.638 citra Jepang, 1.977 citra Tiongkok, dan 1.055 citra India. Proporsinya ditunjukkan pada Gambar~\ref{fig:distribusi-negara}.
+\subsection{Visualisasi data}
+Visualisasi dimulai dari distribusi citra tersaring menurut negara pada Gambar~\ref{fig:distribusi-negara}.
 \begin{figure}[H]
 \centering
 \includegraphics[width=.76\linewidth]{distribusi_gambar.png}
-\caption{Distribusi citra sumber menurut negara, digunakan kembali dari eksplorasi data proposal.}
+\caption{Distribusi citra sumber menurut negara.}
 \label{fig:distribusi-negara}
 \end{figure}
-Gambar~\ref{fig:distribusi-negara} memperlihatkan bahwa kontribusi jumlah citra ketiga negara tidak sama. Komposisi ini perlu dipertimbangkan saat membaca hasil agregat. Proporsi citra bukan ukuran kesamaan karakteristik jalan suatu negara dengan Indonesia.
+Gambar~\ref{fig:distribusi-negara} memperlihatkan bahwa 6.638 citra (68,6\%) berasal dari Jepang. China menyumbang 1.977 citra dan India 1.055 citra. Perbedaan jumlah citra tersebut menjadi konteks dalam membaca hasil gabungan dan hasil per negara.
 
-Contoh anotasi enam kelas disajikan pada Gambar~\ref{fig:contoh-kelas}. Setiap panel memperlihatkan contoh kategori, bukan hasil prediksi model.
+Contoh \textit{bounding box} enam kelas ditunjukkan pada Gambar~\ref{fig:contoh-kelas}.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{object_sample.png}
-\caption{Contoh anotasi enam kelas pada data sumber, digunakan kembali dari proposal.}
+\caption{Contoh anotasi enam kelas pada data sumber.}
 \label{fig:contoh-kelas}
 \end{figure}
-Gambar~\ref{fig:contoh-kelas} memperlihatkan keragaman bentuk, ukuran, dan lokasi kotak pembatas. Visualisasi ini membantu menjelaskan objek yang menjadi masukan pelatihan. Panel yang dipilih tidak dimaksudkan untuk menyatakan distribusi kesulitan seluruh citra.
+Gambar~\ref{fig:contoh-kelas} memperlihatkan variasi bentuk dan ukuran objek yang menjadi sasaran deteksi. Retak memiliki pola memanjang atau saling terhubung, sedangkan lubang, penutup saluran, dan tambalan membentuk area permukaan yang perlu dibedakan oleh model. Anotasi \textit{bounding box} digunakan sebagai acuan lokasi dan kategori dalam pelatihan serta evaluasi.
 
-\subsection{Pembagian data dan distribusi anotasi}
-Pembagian data sumber mengikuti rancangan sekitar 70:20:10 dengan stratifikasi multilabel untuk menjaga kemiripan proporsi kelas. Jumlah aktual citra pada setiap bagian disajikan pada Tabel~\ref{tab:pembagian}. Angka aktual digunakan sebagai dasar deskripsi eksperimen, bukan hasil pembulatan rasio rencana.
+\subsection{Distribusi data dan ukuran objek}
+Sebaran kelas pada citra tersaring diperhitungkan saat membentuk data latih, validasi, dan uji penelitian dengan proporsi sekitar 70:20:10. Stratifikasi multilabel menggunakan keberadaan kelas pada setiap citra untuk menjaga kemiripan proporsi kelas antarbagiannya. Jumlah citra dan anotasi disajikan pada Tabel~\ref{tab:pembagian}.
+
 \begin{table}[H]
 \centering
-\caption{Inventaris pembagian citra dan anotasi sumber.}
+\caption{Pembagian citra dan anotasi sumber.}
 \label{tab:pembagian}
 \begingroup\fontsize{10}{13}\selectfont
 \begin{tabularx}{\linewidth}{|X|r|r|r|}\hline
@@ -82,67 +51,132 @@ Uji & 995 & 2.425 & 2.035\\\hline
 Total & 9.670 & 24.290 & 20.382\\\hline
 \end{tabularx}\endgroup
 \end{table}
-Tabel~\ref{tab:pembagian} membedakan jumlah citra dari jumlah anotasi sebelum pemuatan validator. Log validasi mencatat penghapusan satu anotasi penutup saluran yang duplikat, sehingga evaluasi menggunakan 4.772 objek validasi. Perbedaan tersebut tidak mengubah inventaris 4.773 baris label atau jumlah 2.425 objek uji.
 
-Distribusi kelas pada tiap bagian disajikan pada Tabel~\ref{tab:distribusi-kelas}.
+Tabel~\ref{tab:pembagian} menunjukkan bahwa pembagian citra dipertahankan untuk pelatihan enam maupun empat kelas. Perbedaan jumlah anotasi berasal dari penghapusan D70 dan D80 pada konfigurasi empat kelas. Pada pemuatan validasi enam kelas, validator menghapus satu anotasi penutup saluran yang duplikat, sehingga menggunakan 4.772 objek dari inventaris 4.773 anotasi.
+
+Distribusi anotasi enam kelas untuk data latih, validasi, dan uji ditunjukkan pada Gambar~\ref{fig:distribusi-anotasi}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bab3-distribusi-anotasi.pdf}
+\caption{Distribusi anotasi per kelas pada data latih, validasi, dan uji sumber.}
+\label{fig:distribusi-anotasi}
+\end{figure}
+
+Gambar~\ref{fig:distribusi-anotasi} menunjukkan bahwa retak memanjang (4.555) dan retak buaya (4.385) memiliki anotasi latih terbanyak. Jalan bertambal memiliki 471 anotasi latih, sehingga rasio anotasi retak memanjang terhadap jalan bertambal sekitar 9,67. Jumlah anotasi latih setiap kelas digunakan sebagai $n_c$ pada Persamaan~\eqref{eq:effective-number}.
+
+Gambar~\ref{fig:kelas-menurut-negara} menyajikan jumlah anotasi setiap kelas menurut negara pada seluruh pembagian data sumber.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bab3-kelas-menurut-negara.pdf}
+\caption[Distribusi kelas menurut negara.]{Jumlah anotasi setiap kelas menurut negara pada seluruh data sumber.}
+\label{fig:kelas-menurut-negara}
+\end{figure}
+Komposisi kelas juga berbeda menurut negara. Dari 3.236 anotasi penutup saluran, 3.051 berasal dari Jepang. Pada subset India terdapat 994 anotasi lubang (D40) dan 35 anotasi retak melintang (D10). Retak melintang tercatat sebanyak 1.110 anotasi pada subset China dan 3.417 pada subset Jepang. Perbedaan frekuensi kelas ini menjadi konteks dalam membaca hasil evaluasi per negara.
+
+Ukuran objek ditelaah melalui luas \textit{bounding box} sebagai persentase luas citra. Gambar~\ref{fig:luas-kotak} merangkum median dan rentang kuartil luas kotak setiap kelas pada data latih.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bab3-luas-kotak.pdf}
+\caption[Luas relatif kotak anotasi pada data latih.]{Luas relatif kotak anotasi pada data latih. Titik menunjukkan median dan garis menunjukkan rentang kuartil pertama hingga ketiga. Sumbu mendatar menggunakan skala logaritmik.}
+\label{fig:luas-kotak}
+\end{figure}
+Di antara empat kelas kerusakan utama, lubang jalan memiliki median luas kotak terkecil, yaitu 0,51\% dari luas citra. Luas kotak menggambarkan ukuran objek yang tampak pada citra dan turut dipengaruhi oleh jarak serta sudut perekaman. Variasi ukuran tersebut memberi konteks untuk membaca kinerja deteksi lubang di antara kelas kerusakan lain.
+
+Data target mencakup 307 citra dan 502 anotasi. Seluruh citra digunakan pada pengujian, termasuk 39 citra tanpa anotasi objek. Jumlah anotasi per kategori disajikan pada Gambar~\ref{fig:distribusi-anotasi-target}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.92\linewidth]{bab3-anotasi-target.pdf}
+\caption{Jumlah anotasi per kategori pada data target.}
+\label{fig:distribusi-anotasi-target}
+\end{figure}
+Retak memanjang memiliki anotasi terbanyak, yaitu 231. Empat kelas kerusakan utama mencakup 481 anotasi. Jalan bertambal memiliki 21 anotasi dan penutup saluran memiliki nol anotasi pada data target.
+
+\section{Alur Penelitian}
+Alur penelitian dari pengumpulan data sampai evaluasi divisualisasikan pada Gambar~\ref{fig:alur-penelitian}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{methodology_workflow.png}
+\caption{Alur eksperimen komparatif dan pengujian lintas domain.}
+\label{fig:alur-penelitian}
+\end{figure}
+Gambar~\ref{fig:alur-penelitian} menunjukkan dua jalur pengolahan data. Pada jalur data sekunder, citra disaring menurut kategori dan dieksplorasi sebelum dibagi menjadi data latih, validasi, dan uji. Pada jalur data primer, citra hasil perekaman dianotasi untuk membentuk data uji target. Kedua jalur bertemu saat bobot yang dipilih melalui validasi sumber dievaluasi pada citra target.
+
+Setelah pembagian data sumber, \textit{preprocessing} menggunakan anotasi berformat YOLO yang memuat identitas kelas dan koordinat \textit{bounding box} ternormalisasi. \textit{Input size} ditetapkan 640 piksel. Penyesuaian ukuran dan normalisasi intensitas mengikuti \textit{data loader} Ultralytics. Pada pelatihan, augmentasi Mosaic, MixUp, \textit{horizontal flip}, translasi, dan perubahan skala digunakan untuk membentuk variasi masukan.
+
+Tahap pemodelan mencakup tiga kelompok pembanding, yaitu YOLOv8n sebagai model dasar, rekonstruksi YOLOv8-PD dan YOLO-RD, serta model bawaan YOLOv12n dan YOLO26n. Kelima model menggunakan pembagian data sumber yang sama. Data latih digunakan untuk memperbarui parameter model. Data validasi digunakan untuk memantau pelatihan, menerapkan \textit{early stopping}, dan memilih bobot.
+
+Bobot hasil pelatihan enam kelas digunakan untuk menguji ketepatan deteksi, kebutuhan komputasi, dan generalisasi. Pelatihan empat kelas menjadi eksperimen tambahan pada data sumber untuk menelaah peran label pengecoh. Pada pengujian lintas domain, kelima bobot hasil pelatihan enam kelas diterapkan pada citra target tanpa \textit{fine-tuning}. Kinerja sumber dan target dibandingkan pada empat kelas kerusakan yang sama.
+
+\section{Rancangan Arsitektur Model}
+Kelima model yang dievaluasi menggunakan arsitektur berbasis YOLO untuk mendeteksi kerusakan jalan. Pada tahap ekstraksi fitur, \textit{backbone} mengolah citra hasil \textit{preprocessing} menjadi \textit{feature maps} pada beberapa resolusi. Bagian \textit{neck} memadukan detail spasial dari fitur beresolusi tinggi dengan konteks dari fitur beresolusi lebih rendah. Fitur hasil penggabungan diteruskan ke \textit{detection head} untuk menghasilkan prediksi koordinat \textit{bounding box}, kelas objek, dan \textit{confidence score}~\cite{Li2024,Zeng2024}. Gambar~\ref{fig:alur-deteksi-yolov8} mengilustrasikan alur tersebut pada YOLOv8.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{rancangan_implementasi.png}
+\caption{Ilustrasi alur deteksi YOLOv8 dari citra masukan hingga deteksi akhir.}
+\label{fig:alur-deteksi-yolov8}
+\end{figure}
+
+\clearpage
+\subsection{Arsitektur model yang dievaluasi}
+Arsitektur YOLOv8 pada Gambar~\ref{fig:yolo-konseptual} menjadi acuan untuk menelaah perubahan pada kedua model khusus kerusakan jalan. Gambar~\ref{fig:arsitektur-pd} menunjukkan rancangan YOLOv8-PD dari Zeng dan Zhong~\cite{Zeng2024}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.82\linewidth]{arsitektur_yolo_pd.png}
+\caption[Arsitektur YOLOv8-PD.]{Arsitektur YOLOv8-PD menurut Zeng dan Zhong~\cite{Zeng2024}.}
+\label{fig:arsitektur-pd}
+\end{figure}
+Rekonstruksi YOLOv8-PD menambahkan BoT dan LSKA setelah SPPF. Bagian \textit{neck} menggunakan C2fGhost dan LSKA, sedangkan LSCDHead menggunakan \textit{shared convolution} untuk menekan jumlah parameter~\cite{Zeng2024}.
+
+\clearpage
+Gambar~\ref{fig:arsitektur-rd} memperlihatkan rekonstruksi YOLO-RD yang menggunakan SOM pada \textit{backbone}, ARM pada \textit{multi-scale feature maps}, serta WTHead dengan \textit{wavelet convolution}~\cite{Wang2025,ma2024stars,finder2024wtconv}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{arsitektur_yolo_rd.png}
+\caption[\enspace Arsitektur rekonstruksi YOLO-RD.]{Arsitektur rekonstruksi YOLO-RD.}
+\label{fig:arsitektur-rd}
+\end{figure}
+ARM lokal menggunakan \textit{deformable convolution} dengan \textit{offset} yang dipelajari~\cite{dai2017deformable}. Penggabungan fitur melalui \textit{upsample}, \textit{concatenation}, dan konvolusi $1\times1$ merupakan penyesuaian dari MAF berbasis \textit{weighted sum} pada rancangan Wang dkk.~\cite{Wang2025}.
+
+Kedua rekonstruksi mempertahankan C2f dan SPPF pada \textit{backbone} YOLOv8n. YOLOv8-PD menambahkan BoT dan LSKA setelah SPPF, sedangkan YOLO-RD menyisipkan SOM sebelum SPPF. Pada bagian \textit{detection head}, YOLOv8-PD menggunakan LSCDHead dan YOLO-RD menggunakan WTHead.
+
+\begin{samepage}
+Kedua model menggunakan \textit{depth multiplier} 0,33 dan \textit{width multiplier} 0,25 dari konfigurasi YOLOv8n. Jumlah parameter dan kebutuhan operasi dihitung untuk setiap implementasi karena susunan modulnya berbeda.
+\par
+\end{samepage}
+
+Dua model nano dari generasi YOLO yang lebih baru melengkapi perbandingan. YOLOv12n menggunakan rancangan berbasis atensi~\cite{tian2025yolov12_primary}, sedangkan YOLO26n menghasilkan prediksi \textit{end-to-end} tanpa NMS~\cite{sapkota2025yolo26_primary}.
+
+\subsection{Implementasi dan inisialisasi bobot}
+Model diimplementasikan menggunakan kerangka Ultralytics. Modul tambahan pada kedua rekonstruksi didaftarkan pada \textit{model parser} agar dapat digunakan dalam pelatihan dan evaluasi. Definisi arsitektur lokal mengikuti elemen rancangan dari publikasi YOLOv8-PD dan YOLO-RD~\cite{Zeng2024,Wang2025}.
+
+YOLOv8n, YOLOv12n, dan YOLO26n dimuat dari \textit{pretrained weights} model masing-masing. Kedua rekonstruksi dibangun dari definisi arsitektur lokal dan memuat bagian \textit{pretrained weights} YOLOv8n yang kompatibel. Dengan demikian, model bawaan menggunakan inisialisasi dari \textit{pretrained weights} masing-masing, sedangkan model rekonstruksi menggunakan \textit{partial weight transfer}.
+
+\section{Pelaksanaan Pelatihan}
+\subsection{Perangkat keras dan perangkat lunak}
+Implementasi menggunakan Python, PyTorch, dan Ultralytics, sedangkan anotasi target dikelola menggunakan Roboflow. Lingkungan evaluasi utama untuk pengukuran kecepatan sumber disajikan pada Tabel~\ref{tab:lingkungan}.
+
 \begin{table}[H]
 \centering
-\caption{Jumlah anotasi per kelas pada inventaris sumber.}
-\label{tab:distribusi-kelas}
-\begingroup\fontsize{10}{13}\selectfont
-\begin{tabularx}{\linewidth}{|X|r|r|r|}\hline
-\rowcolor{black}\HeaderTabel{Kelas}&\HeaderTabel{Latih}&\HeaderTabel{Validasi}&\HeaderTabel{Uji}\\\hline
-Retak memanjang &4.555&1.257&635\\\hline
-Retak melintang &3.219&897&446\\\hline
-Retak buaya &4.385&1.245&642\\\hline
-Lubang jalan &2.192&597&312\\\hline
-Penutup saluran &2.270&645&321\\\hline
-Jalan bertambal &471&132&69\\\hline
-\end{tabularx}\endgroup
+\caption{Lingkungan evaluasi untuk pengukuran kecepatan sumber.}
+\label{tab:lingkungan}
+\begin{tabularx}{\linewidth}{|l|X|}\hline
+\rowcolor{black}\HeaderTabel{Komponen}&\HeaderTabel{Konfigurasi tercatat}\\\hline
+GPU & NVIDIA GeForce RTX 4070 SUPER, memori 12 GB\\\hline
+Python & 3.12.3\\\hline
+PyTorch dan CUDA & PyTorch 2.5.1 dan CUDA 12.1\\\hline
+Ultralytics & 8.4.108\\\hline
+\textit{Input size} & 640 piksel\\\hline
+Data pengukuran & Data uji sumber, 995 citra\\\hline
+\end{tabularx}
 \end{table}
-Tabel~\ref{tab:distribusi-kelas} memperlihatkan ketimpangan yang menjadi dasar pembobotan kelas. Pada data latih, rasio jumlah retak memanjang terhadap jalan bertambal sekitar 9,67. Bobot dihitung dari kolom latih saja menggunakan Persamaan~\eqref{eq:class-weight}, sehingga distribusi validasi, uji, dan target tidak menentukan pembobotan.
 
-\subsection{Akuisisi dan anotasi data target}
-Data primer diperoleh melalui perekaman menggunakan ponsel Android yang diarahkan ke jalan pada resolusi 1080p. Pengambilan dilakukan pada kedua arah perjalanan, terutama di Jalan Raya Bojongsoang serta jalan sekitarnya di Kabupaten Bandung. Video disampel pada interval satu bingkai per detik. Citra terpilih dianotasi oleh satu anotator menggunakan Roboflow dan dipotong pada bagian tengah menjadi $640\times640$ piksel.
+Tabel~\ref{tab:lingkungan} merangkum perangkat dan versi perangkat lunak yang tercatat pada pengukuran waktu pemrosesan sumber. Penghitungan kompleksitas dari bobot akhir menggunakan Ultralytics 8.4.177, sedangkan pengukuran waktu menggunakan versi 8.4.108.
 
-Ekspor yang digunakan tersimpan sebagai RDD-indo-v4 dan memuat 307 citra pada bagian bernama \texttt{valid}. Metadata lokal mencatat proyek \texttt{rdd-indo-crop} versi 4. Dalam eksperimen ini, bagian tersebut digunakan sebagai data uji target. Nama \texttt{valid} dari ekspor tidak berarti bahwa data Indonesia digunakan untuk memilih bobot model.
+\subsection{Konfigurasi pelatihan dan pemilihan bobot}
+Konfigurasi pelatihan utama enam kelas disajikan pada Tabel~\ref{tab:konfigurasi-latih}.
 
-Inventaris target berisi 502 anotasi, dengan 39 citra tanpa anotasi objek. Empat kelas kerusakan mencakup 481 anotasi, sedangkan jalan bertambal mencakup 21 anotasi. Tidak terdapat anotasi penutup saluran. Pemetaan kategori target ke identitas kelas sumber ditunjukkan pada Tabel~\ref{tab:pemetaan-target}.
-\begin{table}[H]
-\centering
-\caption{Pemetaan kelas target dan jumlah anotasinya.}
-\label{tab:pemetaan-target}
-\begingroup\fontsize{10}{13}\selectfont
-\begin{tabularx}{\linewidth}{|c|X|c|r|}\hline
-\rowcolor{black}\HeaderTabel{ID target}&\HeaderTabel{Kategori}&\HeaderTabel{ID sumber}&\HeaderTabel{Anotasi}\\\hline
-0 & Retak buaya &2&48\\\hline
-1 & Retak memanjang &0&231\\\hline
-2 & Jalan bertambal &5&21\\\hline
-3 & Lubang jalan &3&70\\\hline
-4 & Retak melintang &1&132\\\hline
-\end{tabularx}\endgroup
-\end{table}
-Tabel~\ref{tab:pemetaan-target} memastikan bahwa perbedaan urutan label tidak mengubah makna kelas saat evaluasi. Seluruh 307 citra dipertahankan, termasuk citra tanpa anotasi. Kelas tanpa anotasi tidak diberi AP nol sebagai pengganti hasil evaluasi yang tidak tersedia.
-
-Tambalan yang aus atau berbatas tidak teratur tetap termasuk kategori jalan bertambal pada anotasi target. Keterbatasan anotasi oleh satu orang dan cakupan lokasi perlu dipertimbangkan dalam interpretasi. Data ini digunakan sebagai pengujian lokal, bukan sampel yang mewakili seluruh jalan Indonesia.
-
-\subsection{Representasi data dan augmentasi}
-Anotasi menggunakan format YOLO yang memuat identitas kelas dan koordinat kotak ternormalisasi. Ukuran masukan model ditetapkan 640 piksel. Normalisasi intensitas dan penyesuaian masukan mengikuti pemuat data Ultralytics. Augmentasi hanya diterapkan pada pelatihan untuk membentuk variasi masukan.
-
-Augmentasi utama mencakup Mosaic, MixUp, pembalikan horizontal, translasi, dan perubahan skala. Mosaic menggabungkan beberapa citra dalam satu masukan, sedangkan MixUp mencampurkan pasangan citra. Nilai konfigurasi aktual dicantumkan pada bagian pelatihan. Data uji digunakan tanpa augmentasi pelatihan agar evaluasi mengacu pada citra yang ditetapkan.
-
-\section{Implementasi Model dan Pelatihan}
-\subsection{Model bawaan dan rekonstruksi}
-YOLOv8n, YOLOv12n, dan YOLO26n dimuat dari model bawaan dengan bobot pralatih. YOLOv8-PD dan YOLO-RD dibangun melalui definisi arsitektur lokal berdasarkan publikasi rujukan~\cite{Zeng2024,Wang2025}. Bobot YOLOv8n yang kompatibel dimuat ke kedua model rekonstruksi. Proses ini merupakan transfer parsial, bukan inisialisasi identik untuk seluruh parameter.
-
-Rekonstruksi YOLOv8-PD mempertahankan struktur dasar ekstraksi fitur YOLOv8 dan menambahkan BoT serta LSKA setelah SPPF. Bagian penggabungan fitur menggunakan C2fGhost dan LSKA. Kepala deteksi menggunakan LSCDHead. Susunan ini merupakan implementasi lokal dari elemen rancangan YOLOv8-PD.
-
-Rekonstruksi YOLO-RD menggunakan modul SOM pada \textit{backbone}, ARM pada fitur beberapa tingkat, serta WTHead dengan konvolusi berbasis wavelet. Fusi tambahan direalisasikan melalui \textit{upsample}, konkatenasi, dan konvolusi $1\times1$. Realisasi tersebut berbeda dari penjumlahan berbobot pada formulasi MAF asli~\cite{Wang2025}. Perbedaan ini membatasi klaim kesetaraan dengan model publikasi.
-
-Kedua rekonstruksi memakai pengali kedalaman 0,33 dan lebar 0,25 pada skala nano. Namun, modul tambahan tetap menghasilkan jumlah parameter yang berbeda. Perbandingan karena itu menilai implementasi lengkap, bukan pengaruh topologi dengan kapasitas yang sepenuhnya dikendalikan.
-
-\subsection{Konfigurasi pelatihan}
-Argumen pelatihan setiap eksperimen disimpan bersama bobot model. Konfigurasi bersama pada pelatihan utama disajikan pada Tabel~\ref{tab:konfigurasi-latih}.
 \begin{table}[H]
 \centering
 \caption{Konfigurasi pelatihan utama enam kelas.}
@@ -150,73 +184,108 @@ Argumen pelatihan setiap eksperimen disimpan bersama bobot model. Konfigurasi be
 \begingroup\fontsize{10}{13}\selectfont
 \begin{tabularx}{\linewidth}{|X|X|}\hline
 \rowcolor{black}\HeaderTabel{Pengaturan}&\HeaderTabel{Nilai}\\\hline
-Ukuran masukan; ukuran batch &640 piksel; 16\\\hline
-Batas epoch; patience &300; 40\\\hline
-Seed; deterministic &42; aktif\\\hline
-Optimizer &Pemilihan otomatis (\texttt{auto})\\\hline
-Weight decay &0,0005\\\hline
-Penjadwalan laju belajar &\textit{Cosine learning rate} aktif\\\hline
-Mosaic; penutupan Mosaic &1,0; 10 epoch terakhir yang dijadwalkan\\\hline
-MixUp; pembalikan horizontal &0,05; 0,5\\\hline
-Translasi; perubahan skala &0,10; 0,50\\\hline
+\textit{Input size} dan \textit{batch size} &640 piksel dan 16\\\hline
+Batas epoch dan \textit{patience} &300 dan 40 epoch\\\hline
+\textit{Seed} dan mode \textit{deterministic} &42 dengan mode \textit{deterministic} aktif\\\hline
+\textit{Optimizer} &Pemilihan otomatis (\texttt{auto})\\\hline
+\textit{Weight decay} &0,0005\\\hline
+\textit{Learning rate scheduler} &\textit{Cosine learning rate schedule} aktif\\\hline
+Mosaic dan \texttt{close\_mosaic} &1,0 dan 10 epoch terakhir yang dijadwalkan\\\hline
+MixUp dan \textit{horizontal flip} &0,05 dan 0,5\\\hline
+Translasi dan perubahan skala &0,10 dan 0,50\\\hline
 Rotasi &0 derajat\\\hline
-Pembobotan kelas &Jumlah efektif sampel; $\beta=0{,}999$\\\hline
+\textit{Class weighting} &\textit{Effective number of samples} \mbox{($\beta=0{,}999$)}\\\hline
 \end{tabularx}\endgroup
 \end{table}
-Tabel~\ref{tab:konfigurasi-latih} menyatakan argumen yang diberikan pada pelatihan, bukan jaminan bahwa semua model berhenti pada epoch yang sama. Pemilihan optimizer otomatis juga dapat menentukan pengaturan efektif yang berbeda. Nilai nominal laju belajar tidak diperlakukan sebagai bukti bahwa seluruh model menggunakan optimizer dan laju awal identik.
 
-AMP diaktifkan pada ketiga model bawaan dan dinonaktifkan pada kedua rekonstruksi untuk pelatihan utama enam kelas. Pada eksperimen empat kelas, argumen yang tersimpan mencatat AMP aktif untuk kelima model. Perbedaan ini dicatat sebagai bagian konfigurasi perbandingan, sehingga ablasi tidak dinyatakan mengendalikan semua aspek pelatihan secara identik.
+Tabel~\ref{tab:konfigurasi-latih} merangkum pengaturan utama pelatihan enam kelas. Pelatihan empat kelas menggunakan \textit{input size}, \textit{batch size}, batas epoch, \textit{patience}, dan augmentasi yang sama. Ultralytics memilih \textit{optimizer} secara otomatis.
 
-Bobot kelas dihitung dari frekuensi objek latih dan dinormalisasi menjadi rata-rata satu. Implementasi memasang bobot pada inisialisasi fungsi kerugian model agar tetap digunakan ketika pelatih membangun ulang model. Komponen klasifikasi menggunakan bobot tersebut, sementara jalur fungsi kerugian mengikuti arsitektur, termasuk jalur \textit{end-to-end} pada YOLO26n.
+Bobot kelas dihitung dari jumlah anotasi latih dengan $\beta=0{,}999$ mengikuti prosedur pada Subbab~\ref{sec:class-weighting}. Normalisasi pada Persamaan~\eqref{eq:class-weight} dilakukan secara terpisah untuk enam dan empat kelas sesuai kategori yang disertakan dalam pelatihan. Bobot $w_c$ diterapkan pada komponen BCE untuk klasifikasi, termasuk pada jalur \textit{end-to-end} YOLO26n.
 
-\subsection{Pemilihan bobot dan keterlacakan}
-Bobot terbaik disimpan berdasarkan nilai \textit{fitness} validasi Ultralytics. Mekanisme penghentian dini menggunakan kesabaran 40 epoch. Pengujian sumber dan target memuat bobot terbaik dari proses ini. Tidak dilakukan pemilihan ulang \textit{checkpoint} berdasarkan skor target.
+Bobot model dipilih berdasarkan nilai \textit{fitness} tertinggi pada data validasi sumber. Pada kelima model utama, nilai ini sama dengan mAP@0,5:0,95 validasi. Pelatihan berhenti setelah 40 epoch tanpa peningkatan atau setelah mencapai 300 epoch. Bobot terbaik dari kedua konfigurasi diuji pada data sumber. Hanya bobot hasil pelatihan enam kelas yang digunakan pada pengujian target.
 
-Artefak yang disimpan meliputi argumen pelatihan, riwayat metrik, bobot terbaik, serta hasil evaluasi per kelas. Konfigurasi tersimpan digunakan untuk mendeskripsikan pelaksanaan aktual. Hal ini diperlukan karena konstanta pada sel notebook yang telah diedit tidak selalu menggambarkan eksperimen sebelumnya.
+\section{Evaluasi Performa Model}
+Evaluasi mencakup ketepatan deteksi, efisiensi komputasi, dan perubahan kinerja antardomain. Metrik deteksi dihitung dari kecocokan kategori serta lokasi prediksi dengan \textit{ground truth}.
 
-\section{Protokol Pengujian dan Analisis}
-\subsection{Evaluasi deteksi pada domain sumber}
-Evaluasi akhir menggunakan 995 citra uji sumber. Metrik utama adalah mAP@0,5, dilengkapi mAP@0,5:0,95, presisi, \textit{recall}, dan F1. Hasil enam kelas menggambarkan tugas pelatihan utama. Rata-rata empat kelas kerusakan dilaporkan terpisah ketika digunakan untuk perbandingan antarkonfigurasi atau antardomain.
+\subsection{Pencocokan \textit{bounding box} dan metrik deteksi}
+\textit{Intersection over union} (IoU) mengukur tumpang tindih antara \textit{bounding box} prediksi $B_p$ dan \textit{bounding box} anotasi $B_g$~\cite{Li2024,Zeng2024}. Rumusnya ditunjukkan pada Persamaan~\eqref{eq:iou}.
+\begin{equation}
+\operatorname{IoU}(B_p,B_g)=\frac{|B_p\cap B_g|}{|B_p\cup B_g|}.
+\label{eq:iou}
+\end{equation}
+Persamaan~\eqref{eq:iou} membandingkan luas irisan dengan luas gabungan kedua \textit{bounding box}. Nilainya digunakan untuk menentukan kecocokan spasial pada ambang tertentu. Untuk evaluasi per kelas, prediksi juga harus sesuai dengan kategori anotasi.
 
-Evaluasi AP memakai ukuran masukan 640 piksel, ambang kepercayaan minimum 0,001, dan ambang IoU NMS 0,6 pada jalur yang menggunakan NMS. Ambang NMS tersebut bukan ambang IoU untuk menentukan TP. Penghitungan AP tetap menggunakan ambang pencocokan sesuai metrik yang dinyatakan.
+\subsection{\textit{Precision}, \textit{recall}, dan F1}
+Prediksi yang cocok secara kelas dan lokasi disebut \textit{true positive} (TP). Prediksi yang tidak memperoleh pasangan valid dihitung sebagai \textit{false positive} (FP), sedangkan anotasi yang tidak terdeteksi menjadi \textit{false negative} (FN). Pencocokan membatasi penggunaan pasangan sehingga beberapa prediksi pada objek yang sama tidak semuanya dihitung benar. Berdasarkan hitungan tersebut, \textit{precision} dan \textit{recall} dirumuskan pada Persamaan~\eqref{eq:pr}.
+\begin{equation}
+P=\frac{TP}{TP+FP},\qquad R=\frac{TP}{TP+FN}.
+\label{eq:pr}
+\end{equation}
+Persamaan~\eqref{eq:pr} membedakan ketepatan prediksi positif ($P$) dari kemampuan menemukan objek beranotasi ($R$). Keduanya berubah mengikuti \textit{confidence threshold} yang digunakan. F1 menyatukan kedua ukuran melalui rata-rata harmonis, seperti pada Persamaan~\eqref{eq:f1}.
+\begin{equation}
+F1_c=\frac{2P_cR_c}{P_c+R_c},\qquad
+F1_{\mathrm{macro}}=\frac{1}{K}\sum_{c=1}^{K}F1_c.
+\label{eq:f1}
+\end{equation}
+Pada Persamaan~\eqref{eq:f1}, $K$ adalah jumlah kelas yang dievaluasi. F1 bernilai nol ketika jumlah \textit{precision} dan \textit{recall} nol. F1 makro merupakan rata-rata F1 antarkelas. Setiap kelas memiliki kontribusi yang sama, terlepas dari jumlah anotasinya.
 
-F1 per kelas dihitung dari presisi dan \textit{recall} keluaran evaluator. Keluaran tersebut menggunakan ambang kepercayaan yang memaksimalkan kurva rerata F1 yang dihaluskan pada bagian data yang dievaluasi. Rata-rata makro dihitung menggunakan Persamaan~\eqref{eq:f1}. Dengan demikian, F1 ini merupakan ringkasan pada titik operasi hasil evaluasi, bukan kinerja pada ambang penerapan tetap yang dipilih sebelumnya.
+\subsection{\textit{Average precision} dan mAP}
+\textit{Average precision} (AP) merangkum kurva \textit{precision}--\textit{recall} ketika \textit{confidence threshold} berubah. Rata-rata AP antarkelas menghasilkan mAP~\cite{Li2024,Wu2023}, sebagaimana Persamaan~\eqref{eq:map}.
+\begin{equation}
+\operatorname{mAP}_{K}=\frac{1}{K}\sum_{c=1}^{K}AP_c.
+\label{eq:map}
+\end{equation}
+Persamaan~\eqref{eq:map} digunakan dengan himpunan kelas yang dinyatakan secara eksplisit. mAP@0,5 menggunakan ambang IoU 0,5. mAP@0,5:0,95 merata-ratakan AP pada sepuluh ambang IoU dari 0,5 sampai 0,95 dengan langkah 0,05. Metrik kedua mempertimbangkan tuntutan ketepatan lokasi yang lebih beragam.
 
-\subsection{Evaluasi efisiensi}
-Jumlah parameter dan GFLOPs dihitung dari \textit{checkpoint} akhir dalam bentuk model \textit{fused} pada masukan 640 piksel. Bentuk ini menggabungkan operasi tertentu untuk inferensi. Angkanya perlu dibedakan dari hitungan model sebelum penggabungan atau estimasi versi perangkat lunak lain.
+\subsection{Ukuran efisiensi komputasi}
+Jumlah parameter menggambarkan banyaknya parameter dalam representasi model yang dihitung. GFLOPs menyatakan perkiraan miliaran \textit{floating-point operations} untuk satu \textit{forward pass} pada \textit{input size} tertentu. Jenis operasi dan implementasi perangkat lunak turut memengaruhi hubungan kebutuhan komputasi dengan kecepatan aktual~\cite{Wu2023}.
 
-Estimasi FPS menggunakan waktu rata-rata per citra yang dilaporkan validator. Perhitungannya dinyatakan pada Persamaan~\eqref{eq:fps}.
+FPS menyatakan banyaknya citra yang dapat diproses per detik menurut prosedur pengukuran. Dalam penelitian ini, FPS diestimasi dari jumlah rerata waktu \textit{preprocessing}, inferensi, dan \textit{postprocessing} per citra. FPS digunakan untuk membandingkan kecepatan pada lingkungan uji yang tercatat.
+
+
+Jumlah parameter dan GFLOPs dihitung dari bobot akhir dalam bentuk model \textit{fused} pada masukan 640 piksel. Bentuk ini menggabungkan operasi tertentu melalui \textit{layer fusion} untuk inferensi. Estimasi FPS dihitung melalui Persamaan~\eqref{eq:fps}.
 \begin{equation}
 \operatorname{FPS}_{\mathrm{estimasi}}=\frac{1000}{t_{\mathrm{pra}}+t_{\mathrm{inferensi}}+t_{\mathrm{pasca}}}.
 \label{eq:fps}
 \end{equation}
-Pada Persamaan~\eqref{eq:fps}, seluruh waktu menggunakan satuan milidetik per citra. Estimasi mencakup tiga tahap pemrosesan validator dan tidak berasal dari pengujian aplikasi terpisah. Pengukuran ini tidak mencakup percobaan khusus variasi batch atau protokol \textit{warm-up} mandiri.
+Pada Persamaan~\eqref{eq:fps}, $t_{\mathrm{pra}}$, $t_{\mathrm{inferensi}}$, dan $t_{\mathrm{pasca}}$ adalah waktu rata-rata \textit{preprocessing}, inferensi, dan \textit{postprocessing} dalam milidetik per citra. Waktu tersebut berasal dari keluaran validator pada data uji sumber dengan \textit{batch size} 16. Setiap model diukur dalam lima putaran dengan urutan model yang diacak. Satu putaran pemanasan dijalankan lebih dahulu dan tidak disertakan dalam perhitungan. Hasil dilaporkan sebagai rata-rata dan simpangan baku FPS dari lima putaran.
 
-Analisis efisiensi membandingkan ketepatan deteksi dengan parameter, GFLOPs, dan estimasi FPS. Pemilihan kandidat dibahas sesuai prioritas metrik, tanpa membentuk skor gabungan dengan bobot yang tidak ditetapkan dalam eksperimen. Kecepatan pada GPU pengujian tidak diproyeksikan langsung ke perangkat \textit{edge}.
-
-\subsection{Perbandingan pelatihan empat dan enam kelas}
-Eksperimen tambahan menghapus anotasi D70 dan D80 dari data sumber, dengan mempertahankan citra serta pembagian latih, validasi, dan uji. Citra yang menjadi tanpa anotasi tetap disertakan. Kelima arsitektur dilatih pada empat kelas kerusakan, dengan pembobotan yang dihitung kembali dari distribusi latih empat kelas.
-
-Kinerja model empat kelas dibandingkan dengan model enam kelas pada D00, D10, D20, dan D40 saja. Prosedur ini menghindari perbandingan rata-rata atas himpunan kategori berbeda. Hasil dibaca sebagai perubahan yang teramati pada konfigurasi pelatihan, dengan memperhatikan perbedaan AMP dan sifat satu \textit{seed} eksperimen.
-
-Analisis diagnostik tambahan menghitung kotak prediksi lubang dengan kepercayaan sedikitnya 0,25 yang bertumpang tindih dengan anotasi pengecoh pada IoU sedikitnya 0,5. Satu kotak prediksi dihitung sekali meskipun bertumpang tindih dengan beberapa anotasi. Sebaliknya, beberapa kotak prediksi dapat bertumpang tindih dengan objek yang sama. Hitungan ini bukan tingkat FP berbasis pencocokan unik antarobjek.
-
-\subsection{Pengujian zero-shot pada target Indonesia}
-Pengujian target menggunakan bobot enam kelas tanpa \textit{fine-tuning}, dengan pemetaan pada Tabel~\ref{tab:pemetaan-target}. Seluruh citra dipertahankan. Ambang kepercayaan minimum dan ukuran masukan mengikuti evaluasi sumber.
-
-Perbandingan utama menggunakan mAP empat kelas kerusakan pada kedua domain. Penutup saluran dan jalan bertambal tidak masuk rata-rata tersebut. Evaluasi lima kelas yang menyertakan jalan bertambal diperlakukan sebagai analisis tambahan yang terpisah.
-
-Penurunan absolut dan relatif dihitung melalui Persamaan~\eqref{eq:gap-absolut} dan~\eqref{eq:gap-relatif}.
+\subsection{Perubahan kinerja lintas domain}
+Penurunan absolut dan relatif dihitung pada empat kelas kerusakan yang sama. Penurunan absolut dirumuskan pada Persamaan~\eqref{eq:gap-absolut}.
 \begin{equation}
 \Delta_{\mathrm{abs}}=100\left(\operatorname{mAP}^{S}_{4}-\operatorname{mAP}^{T}_{4}\right).
 \label{eq:gap-absolut}
 \end{equation}
-Persamaan~\eqref{eq:gap-absolut} menyatakan selisih dalam poin persentase ketika mAP sumber ($S$) dan target ($T$) ditulis pada skala nol sampai satu. Subskrip empat menegaskan bahwa kedua rata-rata menggunakan kategori yang sama.
+Pada Persamaan~\eqref{eq:gap-absolut}, $S$ dan $T$ menunjukkan sumber dan target. mAP ditulis pada skala nol sampai satu, sehingga selisih dinyatakan dalam poin persentase. Subskrip empat menyatakan jumlah kelas evaluasi.
+
+Penurunan relatif terhadap nilai sumber dihitung menggunakan Persamaan~\eqref{eq:gap-relatif}.
 \begin{equation}
 \Delta_{\mathrm{rel}}=100\left(1-\frac{\operatorname{mAP}^{T}_{4}}{\operatorname{mAP}^{S}_{4}}\right)\%.
 \label{eq:gap-relatif}
 \end{equation}
-Persamaan~\eqref{eq:gap-relatif} menyatakan penurunan sebagai persentase terhadap kinerja sumber, selama penyebut lebih besar dari nol. Kedua ukuran merangkum kesenjangan kinerja antardataset. Nilainya bukan ukuran langsung jarak distribusi atau bukti pengaruh kausal pencahayaan, tekstur, dan lokasi.
+Persamaan~\eqref{eq:gap-relatif} menyatakan persentase penurunan terhadap kinerja sumber ketika penyebut lebih besar dari nol. Kedua ukuran digunakan untuk merangkum kesenjangan kinerja pada data yang diuji.
 
-\subsection{Batas interpretasi}
-Perbandingan satu \textit{seed} belum mengukur variasi antarulangan, sehingga selisih metrik tidak dinyatakan signifikan. Rekonstruksi, transfer parsial, dan perbedaan konfigurasi membatasi klaim pengaruh modul secara kausal. Cakupan target lokal dan anotasi oleh satu orang juga membatasi generalisasi. Contoh visual serta hitungan tumpang tindih digunakan sebagai bukti deskriptif.
+\section{Skenario Penelitian}
+\subsection{Skenario 1: deteksi sumber dan analisis kelas pengecoh}
+Skenario pertama menilai ketepatan deteksi pada domain sumber dan menelaah peran label pengecoh. Pada pengujian utama, kelima model dilatih untuk mengenali enam kelas sumber dan dievaluasi pada 995 citra uji. Evaluasi menggunakan \textit{input size} 640 piksel, \textit{confidence threshold} minimum 0,001, serta ambang IoU NMS 0,6 pada jalur yang menggunakan NMS. Hasil dilaporkan sebagai mAP@0,5, mAP@0,5:0,95, \textit{precision}, \textit{recall}, dan F1 makro.
+
+Untuk hasil agregat enam kelas, evaluator memilih \textit{confidence threshold} yang memaksimalkan \textit{smoothed mean F1 curve} pada data uji. F1 per kelas dihitung dari \textit{precision} dan \textit{recall} pada ambang tersebut, lalu dirata-ratakan menurut Persamaan~\eqref{eq:f1}.
+
+Analisis per negara menggunakan rata-rata AP empat kelas kerusakan pada subset uji China, Jepang, dan India yang juga tercakup dalam pelatihan.
+
+Eksperimen empat kelas menghapus anotasi D70 dan D80 dengan mempertahankan pembagian citra, termasuk citra yang menjadi tanpa anotasi. Bobot kelas dihitung kembali dari anotasi latih. Kedua konfigurasi dibandingkan pada D00, D10, D20, dan D40.
+
+Pada setiap citra, prediksi dengan \textit{confidence score} minimal 0,25 diproses dari skor tertinggi. Setiap prediksi dipasangkan dengan anotasi sekelas yang belum berpasangan dan memiliki IoU tertinggi, dengan syarat IoU minimal 0,5. Hasilnya dilaporkan sebagai F1 D40 dan F1 makro dari keempat kelas kerusakan.
+
+\begin{samepage}
+Pemeriksaan kelas pengecoh menghitung \textit{bounding box} prediksi lubang dengan \textit{confidence score} sedikitnya 0,25 yang bertumpang tindih dengan anotasi pengecoh pada IoU sedikitnya 0,5. Setiap \textit{bounding box} prediksi dihitung sekali meskipun bertumpang tindih dengan beberapa anotasi. Beberapa \textit{bounding box} prediksi dapat mengacu pada objek yang sama, sehingga hasil pemeriksaan dilaporkan sebagai hitungan \textit{bounding box}.
+\par
+\end{samepage}
+
+\subsection{Skenario 2: keseimbangan ketepatan dan efisiensi}
+Skenario kedua menilai keseimbangan ketepatan deteksi dan efisiensi komputasi. Kinerja enam kelas pada skenario pertama dibandingkan dengan jumlah parameter, GFLOPs, dan estimasi FPS masing-masing model pada lingkungan pengujian di Tabel~\ref{tab:lingkungan}. Kandidat dibahas berdasarkan prioritas metrik tanpa pembentukan skor gabungan berbobot.
+
+\subsection{Skenario 3: generalisasi zero-shot pada target Indonesia}
+Skenario ketiga mengukur perubahan kinerja ketika model diterapkan pada citra jalan setempat. Kelima bobot terbaik dari pelatihan enam kelas dipilih berdasarkan validasi sumber dan diuji pada 307 citra target tanpa \textit{fine-tuning}. ID kelas target diselaraskan dengan ID kelas sumber berdasarkan kategori objek. \textit{Input size} dan ambang evaluasi mengikuti pengujian sumber.
+
+Perbandingan kinerja sumber dan target menggunakan empat kelas kerusakan, yaitu D00, D10, D20, dan D40. Penurunan kinerja dihitung melalui Persamaan~\eqref{eq:gap-absolut} dan~\eqref{eq:gap-relatif}.

@@ -98,7 +98,7 @@ Lembar orisinalitas contoh memuat pernyataan karya sendiri, tidak menjiplak, per
 - Hindari penamaan, simbol, atau istilah yang terlalu teknis; sumber mencontohkan “minsup”.
 - Kata kunci menjelaskan isi tulisan, dapat diambil dari judul dan abstrak, maksimal **enam item**, huruf kecil kecuali singkatan.
 
-**Temuan tampilan:** abstract Inggris pada sumber dicetak miring. Template mempertahankan itu. Teks placeholder saat ini belum merupakan abstrak penelitian; hitung ulang kata dan periksa kata kunci setelah diganti.
+**Temuan tampilan:** abstract Inggris pada sumber dicetak miring. Template mempertahankan tampilan tersebut. Hitung ulang kata dan periksa kata kunci setelah menyunting abstrak.
 
 ### 5. Kata pengantar dan ucapan terima kasih
 

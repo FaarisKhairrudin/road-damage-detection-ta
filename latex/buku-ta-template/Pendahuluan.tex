@@ -2,91 +2,98 @@
 \label{bab:pendahuluan}
 
 \section{Latar Belakang}
-Infrastruktur jalan mendukung mobilitas masyarakat dan kegiatan ekonomi. Kerusakan permukaan, seperti retak dan lubang, dapat mengganggu kenyamanan perjalanan serta keselamatan pengguna jalan. Pada konteks Indonesia, beban kendaraan, kondisi lingkungan, dan kualitas perkerasan menjadi faktor yang dibahas dalam penelitian kerusakan jalan~\cite{hugo2025efficientdet,kusumah2023deep}. Pemantauan kondisi jalan karena itu diperlukan sebagai masukan bagi pemeliharaan infrastruktur.
+Infrastruktur jalan merupakan fondasi pengembangan ekonomi dan mobilitas masyarakat. Kondisi jaringan jalan yang baik mendukung pemenuhan kebutuhan transportasi, distribusi barang, serta pertumbuhan industri dan wilayah. Peningkatan beban lalu lintas dan paparan faktor lingkungan dapat menurunkan kualitas perkerasan. Kerusakan berupa retak dan lubang mengurangi kenyamanan perjalanan serta meningkatkan risiko kecelakaan bagi pengguna jalan~\cite{Li2024,Zeng2024}.
 
-Inspeksi manual melalui pengamatan petugas dan dokumentasi lapangan membutuhkan waktu serta tenaga. Penilaiannya juga dapat dipengaruhi oleh subjektivitas pengamat~\cite{Li2024,hugo2025efficientdet}. Pengolahan citra menawarkan pendekatan untuk membantu mengenali kerusakan secara lebih terstruktur. Dalam tugas deteksi objek, sistem menghasilkan kategori kerusakan beserta lokasi kotak pembatasnya. Keluaran tersebut dapat mendukung pemeriksaan citra, meskipun tidak langsung menentukan tingkat keparahan atau tindakan perbaikan jalan.
+Di Indonesia, Hugo dkk. membahas kendaraan yang melebihi batas muatan, curah hujan yang tinggi, drainase yang buruk, kondisi tanah, dan kualitas material perkerasan sebagai faktor kerusakan jalan~\cite{hugo2025efficientdet}. Kusumah dkk. menyoroti risiko keselamatan yang dihadapi pengendara ketika melewati jalan berlubang~\cite{kusumah2023deep}. Pemantauan permukaan jalan diperlukan agar informasi tentang jenis dan lokasi kerusakan tersedia sebagai masukan bagi pemeliharaan.
 
-Perkembangan \textit{deep learning} memungkinkan ekstraksi fitur dan prediksi objek dilakukan melalui jaringan yang dipelajari dari data. Salah satu pendekatannya adalah \textit{You Only Look Once} (YOLO), yang memadukan prediksi lokasi dan kelas dalam satu jaringan~\cite{redmon2016you}. Berbagai penelitian kemudian mengadaptasi keluarga YOLO untuk citra jalan. RDD-YOLO, YOLOv8-PD, dan YOLO-RD mengembangkan struktur ekstraksi atau penggabungan fitur untuk kebutuhan deteksi kerusakan~\cite{Li2024,Zeng2024,Wang2025}. Pengembangan model ringan juga mempertimbangkan kebutuhan komputasi pada perangkat bergerak~\cite{Wu2023}.
+Secara tradisional, pemantauan kondisi jalan dilakukan melalui patroli, pencatatan foto, dan pengamatan oleh petugas lapangan. Inspeksi tersebut membutuhkan waktu dan tenaga, terutama untuk jaringan jalan yang luas. Hasil penilaian juga dapat dipengaruhi oleh subjektivitas petugas~\cite{Li2024,hugo2025efficientdet}. Pengolahan citra dapat membantu proses ini dengan mengenali kategori kerusakan dan menunjukkan lokasinya melalui \textit{bounding box}.
 
-Evaluasi deteksi kerusakan jalan banyak memanfaatkan RDD2022. Dataset ini memuat 47.420 citra dari enam negara dengan empat kategori kerusakan utama~\cite{Arya2024846}. Kategori tersebut mencakup retak memanjang, retak melintang, retak buaya, dan lubang jalan. Ketersediaan data lintas negara mendukung pengembangan model, tetapi tidak memastikan bahwa model akan bekerja sama baiknya pada lingkungan lain. Penelitian lintas negara menunjukkan pentingnya pengujian di luar distribusi data pelatihan~\cite{arya2021deep}. Indonesia juga tidak termasuk negara sumber dalam RDD2022~\cite{Arya2024846}.
+Perkembangan \textit{deep learning} memungkinkan model mempelajari fitur visual kerusakan dari data citra. Salah satu pendekatannya adalah \textit{You Only Look Once} (YOLO), yang memprediksi lokasi dan kategori objek dalam satu \textit{forward pass}~\cite{redmon2016you}. Mandal dkk. membandingkan beberapa kerangka deteksi pada citra jalan dan menunjukkan potensi YOLO dalam tugas tersebut~\cite{mandal2020deep}. Sejumlah penelitian kemudian menggunakan YOLOv8 sebagai dasar pengembangan detektor khusus kerusakan jalan, di antaranya RDD-YOLO, YOLOv8-PD, dan YOLO-RD~\cite{Li2024,Zeng2024,Wang2025}. Pengembangan jaringan ringan turut mempertimbangkan keterbatasan sumber daya komputasi~\cite{Wu2023}.
 
-Perbedaan distribusi data sumber dan target, atau \textit{domain shift}, menjadi persoalan ketika model digunakan pada citra jalan Indonesia. Perubahan tampilan perkerasan, sudut pengambilan gambar, dan kondisi perekaman dapat menyertai perbedaan domain. Namun, pengaruh masing-masing faktor tidak dapat disimpulkan hanya dari penurunan metrik deteksi. Penelitian EfficientDet pada jalan Indonesia juga memperlihatkan bahwa evaluasi lokal diperlukan untuk memahami kemampuan model pada data yang digunakan~\cite{hugo2025efficientdet}. Hasil dari dataset lain tidak dapat langsung diperlakukan sebagai perkiraan kinerja pada data penelitian ini.
+Salah satu acuan pengembangan detektor kerusakan jalan adalah \textit{Road Damage Dataset 2022} (RDD2022), yang digunakan dalam \textit{Crowdsensing-based Road Damage Detection Challenge} (CRDDC2022). Dataset ini berisi 47.420 citra dari Jepang, India, China, Ceko, Norwegia, dan Amerika Serikat. Anotasinya mencakup retak memanjang (D00), retak melintang (D10), retak buaya (D20), dan lubang jalan (D40)~\cite{Arya2024846}. Cakupan beberapa negara menyediakan data untuk menguji detektor pada kondisi jalan yang beragam.
 
-Persoalan berikutnya adalah kemiripan visual antara lubang jalan, penutup saluran, dan tambalan. Matouq dkk. membahas pentingnya mempertimbangkan objek permukaan tersebut dalam pengembangan deteksi lubang jalan~\cite{matouq2024ai}. N-RDD2024 memperluas kategori anotasi menjadi sepuluh kelas, termasuk penutup saluran dan jalan bertambal~\cite{kaya2024nrdd2024}. Kedua kategori ini dapat digunakan sebagai kelas eksplisit untuk menguji dugaan kebingungan visual. Akan tetapi, keberadaan label tambahan tidak dengan sendirinya membuktikan berkurangnya kesalahan deteksi.
+Terdapat dua persoalan yang mendasari penelitian ini. Pertama, distribusi citra di lingkungan penggunaan dapat berbeda dari distribusi data pelatihan. Pada citra jalan, perbedaan tersebut dapat melibatkan tampilan perkerasan, pola kerusakan, serta kondisi pengambilan gambar. Perbedaan distribusi ini disebut \textit{domain shift} dan dapat menyertai penurunan kinerja ketika detektor diuji pada kondisi jalan negara lain~\cite{arya2021deep,Arya2024846}. Persoalan ini relevan bagi Indonesia karena citra jalan Indonesia belum tercakup dalam RDD2022.
 
-Selain ketepatan deteksi, pemilihan model perlu mempertimbangkan jumlah parameter, kebutuhan operasi komputasi, dan kecepatan pemrosesan~\cite{Wu2023}. Ketiga ukuran tersebut memberikan informasi yang berbeda. Model dengan operasi lebih sedikit belum tentu menghasilkan kecepatan tertinggi pada setiap perangkat. Oleh sebab itu, evaluasi efisiensi perlu menyebutkan perangkat dan prosedur pengukurannya. Pengukuran pada GPU desktop juga tidak cukup untuk menyatakan kelayakan penerapan pada perangkat terbatas.
+Hugo dkk. menggunakan citra jalan Indonesia dalam pelatihan dan evaluasi EfficientDet~\cite{hugo2025efficientdet}. Pada pengujian lintas domain, Xing dkk. melaporkan penurunan kinerja YOLOv12n ketika model yang dilatih pada RDD2022 diterapkan pada data target tanpa \textit{fine-tuning}~\cite{xing2026orthogonal}. Bagi pengguna yang belum memiliki data latih lokal, pertanyaan yang relevan ialah apakah model dengan kinerja terbaik pada data sumber juga memberikan hasil terbaik pada ruas jalan yang akan dipantau.
 
-Berdasarkan persoalan tersebut, penelitian ini membandingkan lima implementasi detektor ringkas pada subset Asia N-RDD2024. Model yang digunakan adalah YOLOv8n, YOLOv12n, YOLO26n, serta rekonstruksi YOLOv8-PD dan YOLO-RD. Evaluasi mencakup deteksi enam kelas, keseimbangan ketepatan dan efisiensi, serta pengujian \textit{zero-shot} pada citra jalan di Kabupaten Bandung. Perbandingan pelatihan empat dan enam kelas digunakan sebagai analisis tambahan terhadap peran label pengecoh.
+Kedua, deteksi lubang menghadapi kesalahan berupa lubang yang terlewat dan prediksi lubang pada objek permukaan lain. Pada RDD2022, YOLOv8-PD memperoleh AP@0,5 sebesar 53,1\% pada lubang (D40), terendah di antara empat kelas yang diuji. Zeng dan Zhong juga memperlihatkan contoh lubang kecil yang terlewat~\cite{Zeng2024}. Matouq dkk. menyoroti kemiripan visual penutup saluran dan tambalan aspal dengan lubang. Kemiripan tersebut dapat memicu \textit{false positive} ketika permukaan yang menyerupai lubang diprediksi sebagai lubang~\cite{matouq2024ai}.
 
-Arah penelitian tetap mengikuti proposal, yaitu evaluasi komparatif dan pengujian generalisasi. Pelaksanaannya memperluas pengujian target dari satu model terpilih menjadi seluruh model pembanding. Dengan demikian, peringkat pada domain sumber dapat dibandingkan dengan peringkat pada target. Kontribusi penelitian berupa bukti empiris pada data dan konfigurasi yang diuji, sehingga pemilihan model tidak hanya bertumpu pada hasil di domain sumber.
+N-RDD2024 memperluas cakupan anotasi RDD2022 menjadi sepuluh kategori, termasuk penutup saluran (D70) dan jalan bertambal (D80)~\cite{kaya2024nrdd2024}. Kedua label itu digunakan sebagai kelas pengecoh agar dapat diuji apakah pelatihan enam kelas membantu model membedakan lubang dari permukaan yang serupa. Pada pelatihan empat kelas, penutup saluran dan tambalan tetap terlihat dalam citra, tetapi anotasi kedua kategori tersebut dihilangkan. Kedua konfigurasi kemudian dibandingkan pada citra uji sumber yang sama. Evaluasi tersebut menelaah AP lubang dan prediksi lubang yang bertumpang tindih dengan anotasi pengecoh.
+
+Ketepatan deteksi dan kebutuhan komputasi sama-sama menjadi pertimbangan dalam pemilihan model. Jumlah parameter dan GFLOPs menggambarkan kompleksitas model. Pengukuran kecepatan pemrosesan melengkapi keduanya dengan memberikan gambaran kinerja pada perangkat pengujian~\cite{Wu2023}.
+
+Di antara model berbasis YOLOv8, YOLOv8-PD dirancang untuk menekan kebutuhan komputasi~\cite{Zeng2024}. YOLO-RD berfokus pada peningkatan kinerja deteksi dengan mempertahankan detail kerusakan berukuran kecil~\cite{Wang2025}. Perkembangan keluarga YOLO juga menghasilkan generasi yang lebih baru, termasuk YOLOv12 dan YOLO26~\cite{tian2025yolov12_primary,sapkota2025yolo26_primary}. Hasil pengujian terhadap model dasar saja belum menjelaskan apakah rancangan khusus kerusakan jalan tersebut tetap unggul ketika dibandingkan dengan generasi YOLO yang lebih baru.
+
+Penelitian ini menggunakan YOLOv8n sebagai model acuan untuk membandingkan rekonstruksi YOLOv8-PD dan YOLO-RD dengan YOLOv12n dan YOLO26n. Kelima model dievaluasi pada subset Asia N-RDD2024 dengan memperhatikan ketepatan deteksi, kebutuhan komputasi, dan perbedaan hasil pelatihan empat dan enam kelas. Bobot hasil pelatihan enam kelas kemudian diuji secara \textit{zero-shot} pada citra jalan di Kabupaten Bandung tanpa \textit{fine-tuning}. Perbandingan peringkat model pada empat kelas kerusakan yang sama di kedua domain menjadi dasar pemilihan kandidat detektor untuk kondisi jalan setempat.
 
 \section{Rumusan Masalah}
-Berdasarkan latar belakang tersebut, rumusan masalah penelitian adalah sebagai berikut.
+Berdasarkan latar belakang tersebut, pertanyaan penelitian dirumuskan sebagai berikut.
 \begin{enumerate}
-\item Bagaimana kinerja deteksi lima model pembanding pada subset Asia N-RDD2024 yang memuat kelas kerusakan dan kelas pengecoh, serta bagaimana perubahan kinerja empat kelas kerusakan ketika label pengecoh dihilangkan dari pelatihan?
-\item Bagaimana keseimbangan ketepatan deteksi dan efisiensi komputasi model ditinjau dari jumlah parameter, GFLOPs, dan estimasi FPS pada perangkat pengujian?
-\item Bagaimana kemampuan generalisasi model ketika diuji secara \textit{zero-shot} pada citra jalan Indonesia, ditinjau dari kinerja dan penurunannya pada kelas kerusakan yang sama di kedua domain?
+\item Bagaimana kinerja deteksi kelima model YOLO pada subset Asia N-RDD2024 yang memuat kelas kerusakan dan kelas pengecoh, serta bagaimana perubahan kinerja empat kelas kerusakan ketika label pengecoh dihilangkan dari pelatihan?
+\item Bagaimana keseimbangan antara ketepatan deteksi dan efisiensi komputasi model berdasarkan jumlah parameter, GFLOPs, dan estimasi FPS pada perangkat pengujian?
+\item Bagaimana kemampuan generalisasi kelima model pada citra jalan di Kabupaten Bandung melalui pengujian \textit{zero-shot}, ditinjau dari kinerja dan penurunan mAP pada empat kelas kerusakan yang sama?
 \end{enumerate}
 
-\section{Tujuan dan Manfaat}
-Penelitian ini bertujuan mengevaluasi dan membandingkan kinerja lima model deteksi pada subset Asia N-RDD2024. Ketepatan deteksi diukur melalui mAP@0,5, mAP@0,5:0,95, presisi, \textit{recall}, dan F1. Perbandingan pelatihan empat dan enam kelas digunakan untuk mengamati perubahan kinerja pada empat kategori kerusakan yang sama. Analisis ini menempatkan manfaat label pengecoh sebagai pertanyaan yang diuji.
-
-Tujuan berikutnya adalah menilai keseimbangan ketepatan deteksi dan kebutuhan komputasi. Jumlah parameter dan GFLOPs digunakan untuk menggambarkan kompleksitas model, sedangkan estimasi FPS menggambarkan kecepatan pada lingkungan evaluasi. Penilaian tersebut mendukung pemilihan model sesuai prioritas penggunaan, tanpa mengasumsikan adanya satu model yang unggul pada seluruh ukuran.
-
-Penelitian ini juga bertujuan mengukur kemampuan generalisasi melalui pengujian langsung pada citra jalan Indonesia tanpa penyesuaian bobot. Perbandingan menggunakan empat kelas kerusakan yang sama pada sumber dan target. Penurunan mAP digunakan sebagai ringkasan kesenjangan kinerja antardataset, bukan sebagai ukuran langsung penyebab \textit{domain shift}.
-
-Manfaat penelitian adalah menyediakan dasar empiris untuk memilih kandidat model dan merancang evaluasi lanjutan pada lingkungan jalan lokal. Protokol yang terdokumentasi juga membantu pembacaan ulang hasil dan penelusuran keterbatasan implementasi. Keterkaitan tujuan dengan pengujian serta arah penarikan kesimpulan dirangkum pada Tabel~\ref{tab:keterkaitan}.
-
-\begin{table}[H]
-\centering
-\caption{Keterkaitan tujuan, pengujian, dan dasar kesimpulan.}
-\label{tab:keterkaitan}
-\begingroup\fontsize{10}{13}\selectfont
-\begin{tabularx}{\linewidth}{|X|X|X|}\hline
-\rowcolor{black}\HeaderTabel{Tujuan}&\HeaderTabel{Pengujian}&\HeaderTabel{Dasar kesimpulan}\\\hline
-Membandingkan kinerja deteksi & Evaluasi sumber; perbandingan label empat dan enam kelas & Perbedaan metrik antarmodel dan antarkonfigurasi label\\\hline
-Menilai keseimbangan ketepatan dan efisiensi & Parameter, GFLOPs, dan estimasi FPS & Kompromi ketepatan dan komputasi pada perangkat uji\\\hline
-Mengukur generalisasi & Evaluasi target tanpa pelatihan ulang & Kinerja target dan penurunan mAP pada empat kelas yang sama\\\hline
-\end{tabularx}
-\endgroup
-\end{table}
-Tabel~\ref{tab:keterkaitan} menghubungkan setiap tujuan dengan bukti yang diperlukan untuk menjawabnya. Kolom terakhir menyatakan dasar penarikan kesimpulan, sehingga tidak mendahului pembahasan hasil eksperimen.
+\section{Tujuan Penelitian}
+Sejalan dengan rumusan masalah tersebut, penelitian ini memiliki tujuan sebagai berikut.
+\begin{enumerate}
+\item Mengevaluasi dan membandingkan kinerja deteksi kelima model YOLO pada subset Asia N-RDD2024 yang memuat enam kelas. Perbandingan pelatihan empat dan enam kelas menelaah perubahan mAP empat kelas, AP lubang jalan, dan jumlah kotak prediksi lubang yang bertumpang tindih dengan anotasi pengecoh.
+\item Menganalisis keseimbangan antara ketepatan deteksi dan efisiensi komputasi setiap model berdasarkan jumlah parameter, GFLOPs, dan estimasi FPS pada perangkat pengujian.
+\item Mengukur kemampuan generalisasi kelima model pada citra jalan di Kabupaten Bandung melalui pengujian \textit{zero-shot}. Perbandingan kinerja dan penurunan mAP menggunakan empat kelas kerusakan yang sama di kedua domain.
+\end{enumerate}
 
 \section{Batasan Masalah}
-Pembatasan penelitian ditetapkan untuk menjaga kesesuaian antara pertanyaan penelitian dan bukti eksperimen yang tersedia.
+Batasan penelitian ini adalah sebagai berikut.
 \begin{enumerate}
-\item Data sumber dibatasi pada subset Asia N-RDD2024 dari Tiongkok, Jepang, dan India. Pemilihan ini mempertahankan lingkup proposal dan tidak menyatakan bahwa ketiganya mewakili kondisi jalan Indonesia.
-\item Pelatihan utama menggunakan empat kelas kerusakan, yaitu D00, D10, D20, dan D40, serta dua kelas pengecoh, yaitu D70 dan D80. Kategori lain tidak digunakan karena perbandingan difokuskan pada kerusakan tersebut dan objek permukaan yang menyerupai lubang.
-\item Model pembanding menggunakan varian nano atau penskalaan nano pada rekonstruksi. Penskalaan ini membatasi ukuran rancangan, tetapi tidak menyamakan jumlah parameter atau kapasitas seluruh model.
-\item Tugas yang diteliti adalah lokalisasi dan klasifikasi objek dalam citra. Estimasi tingkat keparahan, rekonstruksi tiga dimensi, dan pengambilan keputusan pemeliharaan berada di luar lingkup penelitian.
-\item Data target terdiri atas 307 citra jalan yang terutama diambil di Jalan Raya Bojongsoang dan jalan sekitarnya di Kabupaten Bandung. Cakupan lokasi serta anotasi oleh satu anotator membatasi generalisasi temuan. Kesepakatan antar-anotator tidak diukur.
-\item Pengujian target menggunakan bobot hasil pelatihan sumber tanpa \textit{fine-tuning}. Perbandingan lintas domain dibatasi pada empat kelas kerusakan yang memiliki anotasi di kedua domain.
-\item Pengukuran kecepatan yang dilaporkan berasal dari evaluasi pada NVIDIA GeForce RTX 4070 SUPER 12 GB. Penelitian tidak mencakup pengujian aplikasi waktu nyata pada perangkat \textit{edge} atau penerapan sistem siap pakai.
-\item Perbandingan utama menggunakan satu \textit{seed} pelatihan yang terdokumentasi. Hasil dibahas secara deskriptif, tanpa klaim signifikansi statistik atau pemisahan pengaruh setiap modul arsitektur secara kausal.
+\item Pelatihan dan pengujian sumber dibatasi pada subset Asia N-RDD2024 dari India, China, dan Jepang. Perbandingan bersifat deskriptif dan menggunakan lima model skala nano dengan satu \textit{seed} per konfigurasi.
+\item Deteksi difokuskan pada permukaan jalan berperkerasan aspal atau beton. Pelatihan utama mencakup retak memanjang (D00), retak melintang (D10), retak buaya (D20), dan lubang jalan (D40), serta dua kelas pengecoh, yaitu penutup saluran (D70) dan jalan bertambal (D80). Pelatihan pembanding menggunakan empat kelas kerusakan dengan pembagian citra sumber yang sama.
+\item Tugas deteksi dibatasi pada lokalisasi objek menggunakan \textit{bounding box} dan klasifikasi kategori. Penelitian ini tidak mencakup estimasi tingkat keparahan (\textit{severity}).
+\item Data primer dibatasi pada citra jalan yang direkam pada siang hari dengan visibilitas normal di Kabupaten Bandung, terutama Jalan Raya Bojongsoang dan sekitarnya. Citra dianotasi oleh satu anotator dan digunakan untuk pengujian \textit{zero-shot} tanpa \textit{fine-tuning}.
+\item Jumlah parameter dan GFLOPs digunakan sebagai pertimbangan awal untuk perangkat \textit{edge} atau \textit{mobile}. Estimasi FPS diukur pada GPU desktop kelas menengah NVIDIA GeForce RTX 4070 SUPER 12 GB. Pengujian dibatasi pada evaluasi model tanpa \textit{deployment} aplikasi siap pakai.
 \end{enumerate}
 
-\section{Metode Penelitian}
-Penelitian menggunakan pendekatan eksperimen komparatif. Studi literatur digunakan untuk merumuskan persoalan, memilih arsitektur, dan menentukan metrik evaluasi. Data sumber kemudian diseleksi sesuai kelas penelitian dan dipisahkan menjadi data latih, validasi, serta uji. Distribusi anotasi diperiksa untuk menetapkan pembobotan kelas pada pelatihan.
+\section{Rencana Kegiatan}
+Penelitian dilaksanakan melalui tahapan berikut.
+\begin{enumerate}
+\item Studi Literatur Terkait dengan Deteksi Kerusakan Jalan\\*
+Kajian mencakup arsitektur YOLO untuk deteksi kerusakan jalan, kemiripan visual lubang dengan objek pengecoh, serta perbedaan karakteristik citra antardomain.
 
-Implementasi mencakup model bawaan dan rekonstruksi dua arsitektur berdasarkan literatur. Setiap model dilatih menggunakan konfigurasi yang terdokumentasi, dengan pemilihan bobot berdasarkan validasi sumber. Evaluasi dilakukan pada data uji sumber untuk ketepatan dan efisiensi. Pengujian target menggunakan bobot yang sama tanpa pembaruan parameter model.
+\item Pengumpulan dan Prapemrosesan Data\\*
+Data sekunder dari N-RDD2024 disaring dan dibagi menjadi data latih, validasi, serta uji. Citra jalan lokal di Kabupaten Bandung dikumpulkan dan dianotasi untuk pengujian lintas domain.
 
-Analisis membandingkan metrik agregat dan per kelas. Penghilangan label pengecoh dari pelatihan menjadi eksperimen tambahan pada pembagian citra sumber yang sama. Rincian rancangan dan protokol dijelaskan pada Bab~\ref{bab:perancangan-sistem}; hasil numerik dan interpretasinya ditempatkan pada bab hasil percobaan dan analisis.
+\item Perancangan Skenario Evaluasi Model\\*
+Skenario mencakup perbandingan pelatihan empat dan enam kelas pada data sumber, evaluasi efisiensi komputasi, dan pengujian \textit{zero-shot} pada citra jalan lokal.
 
-\section{Jadwal Pelaksanaan}
-Jadwal enam bulan pada proposal dipertahankan sebagai acuan tahapan pekerjaan pada Tabel~\ref{tab:jadwal}. Penomoran bulan menunjukkan urutan waktu dalam rencana, bukan tanggal realisasi yang ditetapkan kembali secara retrospektif.
+\item \begin{samepage}
+Pelatihan dan Implementasi Model\\
+Model YOLO bawaan dan kedua rekonstruksi dilatih pada data sumber. Ketimpangan distribusi kelas ditangani dengan \textit{class weighting} berbasis \textit{effective number of samples}. Bobot terbaik dipilih berdasarkan kinerja pada data validasi sumber.
+\par
+\end{samepage}
+
+\item Pengujian dan Analisis Hasil Evaluasi\\*
+Evaluasi mencakup metrik deteksi dan efisiensi komputasi, serta analisis kotak prediksi lubang yang bertumpang tindih dengan anotasi pengecoh. Kinerja \textit{zero-shot} pada data lokal dibandingkan dengan kinerja pada data uji sumber.
+
+\item Penyusunan Laporan\\*
+Hasil setiap skenario didokumentasikan untuk menjelaskan kinerja deteksi, keseimbangan ketepatan dan efisiensi komputasi, serta perubahan kinerja lintas domain.
+\end{enumerate}
+
+\section{Jadwal Kegiatan}
+Rencana kegiatan selama enam bulan disajikan pada Tabel~\ref{tab:jadwal}. Sel berwarna menandai bulan yang dialokasikan untuk setiap tahap.
 \begin{table}[H]
 \centering
-\caption{Rencana tahapan penelitian berdasarkan proposal.}
+\caption{Jadwal kegiatan tugas akhir.}
 \label{tab:jadwal}
 \begingroup\fontsize{10}{12}\selectfont\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\linewidth}{|X|*{6}{>{\centering\arraybackslash}p{.65cm}|}}\hline
-\rowcolor{black}\HeaderTabel{Tahapan}&\HeaderTabel{1}&\HeaderTabel{2}&\HeaderTabel{3}&\HeaderTabel{4}&\HeaderTabel{5}&\HeaderTabel{6}\\\hline
-Kajian pustaka & X&X&X&X&&\\\hline
-Pengumpulan dan prapemrosesan data & X&X&&&&\\\hline
-Perancangan evaluasi &&X&X&&&\\\hline
-Pelatihan dan implementasi model &&&X&X&&\\\hline
-Pengujian dan analisis &&&&X&X&\\\hline
-Penyusunan laporan &&X&X&X&X&X\\\hline
+\newcommand{\BulanAktif}{\cellcolor{blue!22}}
+\begin{tabularx}{\linewidth}{|c|X|*{6}{>{\centering\arraybackslash}p{.65cm}|}}\hline
+\rowcolor{black}\HeaderTabel{No.}&\HeaderTabel{Kegiatan}&\multicolumn{6}{c|}{\HeaderTabel{Bulan ke-}}\\\cline{3-8}
+\rowcolor{black}&&\HeaderTabel{1}&\HeaderTabel{2}&\HeaderTabel{3}&\HeaderTabel{4}&\HeaderTabel{5}&\HeaderTabel{6}\\\hline
+1 & Studi literatur &\BulanAktif&\BulanAktif&\BulanAktif&\BulanAktif&&\\\hline
+2 & Pengumpulan dan prapemrosesan data &\BulanAktif&\BulanAktif&&&&\\\hline
+3 & Perancangan skenario evaluasi model &&\BulanAktif&\BulanAktif&&&\\\hline
+4 & Pelatihan dan implementasi model &&&\BulanAktif&\BulanAktif&&\\\hline
+5 & Pengujian dan analisis hasil evaluasi &&&&\BulanAktif&\BulanAktif&\\\hline
+6 & Penyusunan laporan &&\BulanAktif&\BulanAktif&\BulanAktif&\BulanAktif&\BulanAktif\\\hline
 \end{tabularx}\endgroup
 \end{table}
-Tabel~\ref{tab:jadwal} menunjukkan hubungan waktu antartahap dalam rencana awal. Tonggak pencapaiannya meliputi tersedianya dataset berlabel, implementasi model, bobot hasil pelatihan, hasil evaluasi, dan naskah penelitian. Pada penyusunan Bab I--III ini, artefak pelatihan serta evaluasi sumber dan target telah tersedia. Uraian metode karena itu mengikuti pelaksanaan aktual, sedangkan jadwal tetap dibaca sebagai rencana proposal.
+Kegiatan diawali dengan studi literatur dan penyiapan data. Penyusunan laporan direncanakan sejak bulan kedua hingga bulan keenam.

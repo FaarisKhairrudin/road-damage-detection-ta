@@ -1,14 +1,8 @@
 \HalamanAwal{ABSTRACT}
 \begingroup\fontsize{11}{20.13}\selectfont\itshape
 
-\textbf{\uline{Problem.}} [Briefly describe the problem, background, and research inputs and outputs.]
+Manhole covers and road patches can resemble potholes in road images. Variations in image characteristics across locations can also reduce detection performance. This study compares five YOLO models for road damage detection in terms of accuracy, computational efficiency, and cross-domain generalization. YOLOv8n, YOLOv12n, YOLO26n, and reimplementations of \mbox{YOLOv8-PD} and \mbox{YOLO-RD} were trained on the Asian subset of \mbox{N-RDD2024} using two label configurations. The first included four damage classes, while the second added manhole covers and road patches. Zero-shot testing used six-class checkpoints on 307 road images from Bandung Regency, Indonesia, without fine-tuning. On the six-class source test set, \mbox{YOLO-RD} achieved the highest mAP@0.5 (0.661) and YOLO26n recorded the highest mean estimated throughput (629.3~FPS on an RTX 4070 SUPER). When evaluated on four damage classes, four-class training yielded higher mAP@0.5 for four models and higher pothole AP@0.5 for all five than six-class training. In cross-domain testing, \mbox{YOLO-RD} achieved the highest four-class source mAP@0.5 (0.633). Performance declined for all models on the target set. YOLOv12n achieved the highest target score (0.413) and the smallest relative decrease (34.1\% from 0.626). This ranking change highlights the importance of local evaluation for model selection.
 
-\textbf{\uline{Objective.}} [Explain the importance of the research and the gap it addresses.]
-
-\textbf{\uline{Method.}} [Summarize the approach, data, and main stages of the proposed solution.]
-
-\textbf{\uline{Results and conclusion.}} [State the main findings, conclusion, and contribution after the research is completed.]
-
-\textbf{Keywords:} [first keyword]; [second keyword]; [third keyword]; [fourth keyword].
+\textbf{Keywords:} road damage detection, YOLO, cross-domain generalization, zero-shot, potholes.
 
 \par\endgroup

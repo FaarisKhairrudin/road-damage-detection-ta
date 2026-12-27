@@ -3,7 +3,7 @@
 
 Two variants:
   paper_figD3_domains.png — 3 source domains only (China/Japan/India), 3x3
-  paper_figD4_domains.png — 3 source + Indonesia V4 target, 4x3
+  paper_figD4_domains.png — 3 source + Indonesia target, 4x3
 
 Images: 3 per domain closest to the domain median (brightness/saturation/
 contrast/sharpness), i.e. the most typical-looking frames, not random picks.
@@ -80,7 +80,7 @@ def panel(domains: dict[str, list[str]], fname: str) -> Path:
 def main() -> None:
     OUTDIR.mkdir(parents=True, exist_ok=True)
     panel(dict(DOMAINS_3), "paper_figD3_domains.png")
-    panel({**DOMAINS_3, "Indonesia V4 (n=307)": INDO_3}, "paper_figD4_domains.png")
+    panel({**DOMAINS_3, "Indonesia (n=307)": INDO_3}, "paper_figD4_domains.png")
 
 
 if __name__ == "__main__":

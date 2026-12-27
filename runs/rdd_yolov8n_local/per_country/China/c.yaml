@@ -1,0 +1,6 @@
+path: /mnt/Data/01_Akademik/TA-Project/runs/rdd_yolov8n_local/per_country/China
+train: images
+val: images
+test: images
+nc: 6
+names: ['Longitudinal_Crack', 'Transverse_Crack', 'Alligator_Crack', 'Pothole', 'manhole', 'patchy_road']

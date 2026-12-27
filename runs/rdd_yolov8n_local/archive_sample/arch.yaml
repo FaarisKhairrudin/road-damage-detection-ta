@@ -1,0 +1,6 @@
+path: /mnt/Data/01_Akademik/TA-Project/runs/rdd_yolov8n_local/archive_sample
+train: test/images
+val: test/images
+test: test/images
+nc: 4
+names: [Longitudinal_Crack, Transverse_Crack, Alligator_Crack, Pothole]

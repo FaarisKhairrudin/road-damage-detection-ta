@@ -1,0 +1,347 @@
+no,kelas,alternatif,yakin,kotak,catatan
+1,D20,,tinggi,pas,
+2,D10,D20,tinggi,pas,beberapa retak melintang paralel
+3,D00,D20,sedang,pas,retak diagonal bercabang
+4,NONE,D40,rendah,tidak_jelas,bercak terang buram
+5,D20,D00,rendah,tidak_jelas,garis halus buram dekat kap mobil
+6,NONE,D40,rendah,tidak_jelas,permukaan berpasir
+7,D40,,sedang,longgar,cekungan berpasir di sisi kanan; ada bayangan tiang
+8,D00,D10,sedang,pas,kotak hanya memuat sebagian retak
+9,D20,D00,sedang,pas,beberapa garis retak terisi debu
+10,D20,D40,sedang,longgar,tekstur retak rambut luas
+11,D00,,sedang,longgar,
+12,NONE,D40,rendah,tidak_jelas,buram
+13,D00,D20,sedang,longgar,
+14,NONE,D40,rendah,tidak_jelas,buram
+15,NONE,D20,rendah,tidak_jelas,
+16,D00,NONE,rendah,longgar,goresan samar
+17,D40,,sedang,pas,genangan besar di tepi jalan
+18,D00,NONE,rendah,tidak_jelas,
+19,D20,D00,rendah,tidak_jelas,sangat gelap
+20,D00,,sedang,pas,garis samar
+21,D20,,tinggi,pas,
+22,D40,D80,sedang,pas,agregat terbuka
+23,D00,,sedang,pas,
+24,NONE,D20,rendah,tidak_jelas,gelap; terlihat marka saja
+25,D00,,tinggi,pas,
+26,D20,D00,sedang,pas,
+27,NONE,D40,rendah,tidak_jelas,batas terang-gelap mirip bayangan atau tepi aspal
+28,NONE,D00,rendah,tidak_jelas,buram
+29,D40,,sedang,pas,tepi jalan rusak
+30,NONE,D20,rendah,tidak_jelas,
+31,D20,,sedang,pas,
+32,D00,,tinggi,pas,
+33,D00,,tinggi,pas,
+34,D20,D40,rendah,tidak_jelas,gelap; garis retak di tepi area terang
+35,D20,,tinggi,pas,
+36,D20,D40,sedang,pas,lapisan mengelupas disertai retak
+37,D40,,sedang,pas,cekungan terisi tanah merah
+38,D40,NONE,sedang,pas,lapisan atas hilang
+39,D20,D40,rendah,tidak_jelas,pola garis samar di sekitar area rusak
+40,D40,,sedang,pas,
+41,D20,,tinggi,pas,
+42,D00,,tinggi,pas,
+43,NONE,D20,rendah,tidak_jelas,gelap
+44,D20,D40,rendah,tidak_jelas,permukaan kasar; buram
+45,NONE,D40,rendah,tidak_jelas,
+46,D40,,sedang,pas,
+47,D40,D00,sedang,pas,cekungan memanjang
+48,D20,NONE,rendah,longgar,sangat gelap; pola hanya samar di bagian bawah
+49,NONE,D20,rendah,tidak_jelas,jejak pasir dan tekstur kasar
+50,D20,D00,rendah,pas,retak halus terputus
+51,D20,,sedang,longgar,jaringan garis terang samar di aspal gelap
+52,D20,D00,sedang,longgar,
+53,D40,,tinggi,pas,
+54,D00,,sedang,longgar,
+55,D40,,sedang,pas,lubang kecil di sambungan
+56,D20,,tinggi,pas,
+57,D40,,sedang,pas,
+58,D00,,sedang,pas,
+59,D40,,tinggi,pas,
+60,D20,,sedang,pas,
+61,D40,,tinggi,longgar,lubang kecil di dalam kotak besar
+62,NONE,D40,rendah,tidak_jelas,
+63,D20,D80,tinggi,pas,juga ada bekas tambalan
+64,D00,,tinggi,longgar,
+65,NONE,D40,rendah,tidak_jelas,
+66,D00,,sedang,pas,retak terputus
+67,D20,,sedang,pas,tekstur retak rapat
+68,D10,D20,rendah,tidak_jelas,garis melintang samar
+69,D20,D00,tinggi,pas,
+70,NONE,D40,rendah,tidak_jelas,
+71,D40,,rendah,tidak_jelas,buram
+72,NONE,D20,rendah,tidak_jelas,
+73,D20,,tinggi,pas,
+74,NONE,D20,rendah,tidak_jelas,
+75,D00,D40,rendah,tidak_jelas,goresan kemerahan memanjang
+76,D10,D20,rendah,longgar,retak halus dekat manhole; manhole hanya terpotong sedikit
+77,NONE,D00,rendah,tidak_jelas,garis terang pendek
+78,D40,NONE,rendah,tidak_jelas,gelap; bercak rusak
+79,D20,D40,rendah,longgar,tepi jalan
+80,D20,,tinggi,pas,
+81,NONE,D40,rendah,tidak_jelas,batas terang-gelap tak beraturan
+82,D00,,sedang,pas,
+83,D40,NONE,rendah,tidak_jelas,
+84,NONE,D20,rendah,tidak_jelas,permukaan berpasir luas
+85,NONE,D20,rendah,tidak_jelas,gelap; kotak lebar
+86,D00,D20,rendah,longgar,garis samar
+87,D40,D20,rendah,tidak_jelas,permukaan kasar dengan lubang kecil
+88,NONE,D40,rendah,tidak_jelas,bercak terang buram
+89,D00,D40,rendah,tidak_jelas,retak sangat kecil
+90,D20,D00,sedang,longgar,garis retak menyambung
+91,NONE,D40,rendah,tidak_jelas,bercak terang buram
+92,NONE,D40,rendah,tidak_jelas,pasir dan kerikil
+93,NONE,D20,rendah,tidak_jelas,
+94,D20,D00,tinggi,pas,
+95,D20,,tinggi,pas,
+96,NONE,D40,rendah,tidak_jelas,buram
+97,NONE,D40,rendah,tidak_jelas,
+98,D40,NONE,rendah,longgar,permukaan tidak rata dan berpasir
+99,D20,D10,rendah,longgar,retak halus di atas manhole; manhole terpotong
+100,D40,NONE,rendah,longgar,
+101,D00,,sedang,longgar,
+102,NONE,D00,rendah,tidak_jelas,gelap
+103,D20,D00,tinggi,pas,
+104,D20,D00,sedang,longgar,
+105,D40,,sedang,pas,tepi jalan rusak
+106,D40,D80,sedang,pas,cekungan dangkal; bisa juga tambalan
+107,NONE,D40,rendah,tidak_jelas,
+108,NONE,D20,rendah,tidak_jelas,gelap
+109,D00,,rendah,longgar,goresan memanjang samar
+110,D00,,sedang,longgar,
+111,D00,D10,tinggi,pas,
+112,NONE,D80,rendah,tidak_jelas,beda warna aspal tanpa retak jelas
+113,D00,,tinggi,pas,
+114,NONE,D20,rendah,tidak_jelas,kerikil dan pasir
+115,D40,,sedang,pas,cekungan melingkar berpasir
+116,D40,NONE,sedang,pas,lapisan atas hilang
+117,D20,D00,sedang,pas,
+118,D40,,tinggi,pas,
+119,D20,,tinggi,pas,
+120,D00,D40,sedang,longgar,retak atau pecah tepi jalan
+121,D00,,sedang,pas,
+122,D40,,tinggi,pas,
+123,NONE,D20,rendah,tidak_jelas,bayangan pohon
+124,D00,,tinggi,pas,
+125,D40,NONE,rendah,tidak_jelas,garis lengkung samar; ada bayangan kabel
+126,D20,NONE,rendah,tidak_jelas,sangat gelap
+127,D20,,tinggi,pas,
+128,D40,,sedang,longgar,
+129,D20,,tinggi,pas,
+130,D00,D40,sedang,pas,retak dengan pecahan di ujung bawah
+131,NONE,D00,rendah,tidak_jelas,sangat gelap
+132,D20,,tinggi,pas,
+133,D40,,sedang,longgar,
+134,D20,,tinggi,longgar,kotak juga memuat dua manhole
+135,D20,NONE,rendah,tidak_jelas,permukaan kasar dan bernoda
+136,NONE,D20,rendah,tidak_jelas,permukaan berpasir luas
+137,D00,NONE,rendah,longgar,garis di batas warna aspal
+138,D20,D40,sedang,pas,jaringan retak dengan bagian tengah mulai lepas
+139,D00,,sedang,longgar,
+140,NONE,D00,rendah,tidak_jelas,
+141,D10,D00,sedang,pas,retak diagonal
+142,D20,,sedang,longgar,pola retak samar
+143,D00,D20,rendah,longgar,
+144,D40,,tinggi,pas,
+145,D20,,sedang,pas,retak halus
+146,D20,NONE,rendah,longgar,
+147,D00,,sedang,longgar,
+148,D40,NONE,rendah,tidak_jelas,buram dan gelap
+149,D40,,sedang,pas,lepasan permukaan
+150,NONE,D20,rendah,tidak_jelas,tekstur agregat kasar
+151,D00,D20,sedang,pas,
+152,NONE,D20,rendah,tidak_jelas,gelap
+153,D20,NONE,rendah,tidak_jelas,
+154,D20,NONE,rendah,longgar,gelap
+155,D40,NONE,rendah,tidak_jelas,
+156,D40,NONE,rendah,longgar,tepi jalan
+157,D40,D00,rendah,longgar,alur atau tonjolan memanjang
+158,NONE,D40,sedang,tidak_jelas,tanah merah di atas aspal
+159,D40,NONE,rendah,longgar,
+160,D40,NONE,rendah,tidak_jelas,
+161,D10,D20,sedang,pas,garis melintang di dalam area retak lebih luas
+162,D20,D80,tinggi,pas,juga memuat sebagian tambalan
+163,D00,D10,rendah,pas,retak diagonal; arah jalan tidak jelas
+164,D10,D00,rendah,pas,retak pendek diagonal
+165,D00,,tinggi,pas,
+166,NONE,D40,rendah,longgar,kotak banyak memuat kap mobil
+167,D20,,sedang,pas,
+168,D10,D00,sedang,pas,retak diagonal
+169,D40,NONE,rendah,tidak_jelas,
+170,NONE,D00,rendah,tidak_jelas,hampir hitam
+171,D20,,sedang,pas,gelap tetapi pola terlihat
+172,D00,,tinggi,pas,
+173,D40,,tinggi,pas,
+174,D20,,tinggi,pas,
+175,D40,,sedang,longgar,
+176,D00,D20,sedang,pas,dua retak sejajar
+177,D10,D20,sedang,pas,retak bercabang
+178,D40,,sedang,pas,
+179,D20,,sedang,pas,
+180,D40,D00,sedang,pas,tepi kelupasan permukaan
+181,D40,NONE,rendah,longgar,
+182,D40,D20,sedang,pas,lapisan atas hilang dan ada retak di dalamnya
+183,D40,,sedang,pas,lubang tergenang
+184,D00,,tinggi,pas,
+185,D40,D20,sedang,pas,permukaan terkelupas
+186,D00,D20,rendah,longgar,sambungan memanjang atau batas lapisan
+187,D40,,sedang,pas,
+188,D40,,sedang,pas,lubang sangat kecil
+189,D20,D00,sedang,pas,
+190,D00,,sedang,pas,
+191,D20,NONE,rendah,longgar,
+192,D00,,tinggi,pas,
+193,D40,D20,rendah,pas,bercak gelap buram
+194,D20,,sedang,longgar,
+195,D20,,sedang,longgar,
+196,D10,D20,sedang,pas,beberapa retak melintang
+197,NONE,D20,rendah,tidak_jelas,gelap
+198,D20,D00,tinggi,pas,
+199,D00,,sedang,pas,
+200,D00,,tinggi,pas,
+201,D10,D00,rendah,longgar,garis lengkung gelap
+202,D20,D00,tinggi,pas,
+203,NONE,D20,rendah,tidak_jelas,
+204,NONE,D40,rendah,tidak_jelas,buram
+205,NONE,D40,rendah,tidak_jelas,buram
+206,D20,NONE,rendah,longgar,
+207,D20,NONE,sedang,longgar,
+208,D00,,sedang,pas,
+209,D00,NONE,sedang,longgar,sambungan memanjang di batas dua aspal
+210,D20,,tinggi,pas,
+211,D10,D40,sedang,pas,retak pendek melengkung
+212,D40,,sedang,pas,
+213,D10,NONE,rendah,longgar,garis gelap melintang; bisa jadi bayangan
+214,D40,D20,sedang,longgar,
+215,D40,NONE,rendah,longgar,
+216,D40,,sedang,longgar,
+217,NONE,D20,rendah,tidak_jelas,batas pasir dan aspal
+218,D40,,sedang,pas,
+219,D40,,sedang,pas,cekungan kecil dan pipih
+220,NONE,D40,rendah,tidak_jelas,
+221,D00,,tinggi,pas,
+222,D00,,tinggi,pas,
+223,D40,,tinggi,pas,
+224,D10,D00,rendah,pas,vertikal di gambar tetapi tegak lurus marka kuning
+225,D40,,tinggi,pas,
+226,D20,NONE,rendah,tidak_jelas,gelap; ada garis bayangan
+227,D00,,sedang,pas,retak halus
+228,D20,NONE,sedang,longgar,
+229,D00,,sedang,pas,
+230,D40,,sedang,pas,
+231,D00,,sedang,longgar,retak pendek
+232,D20,NONE,rendah,longgar,
+233,D20,D40,tinggi,pas,di dalam kotak juga ada lubang
+234,D00,,rendah,longgar,gelap
+235,D20,D00,sedang,pas,retak bercabang
+236,D10,D20,sedang,pas,
+237,NONE,D40,rendah,tidak_jelas,tanah merah di tepi jalan
+238,NONE,D20,rendah,tidak_jelas,gelap
+239,D40,,sedang,pas,lubang kecil
+240,NONE,D20,rendah,tidak_jelas,
+241,D00,D40,rendah,longgar,tepi lapisan memanjang
+242,D40,D10,rendah,longgar,buram
+243,D00,,tinggi,pas,
+244,D20,,sedang,longgar,
+245,D40,D20,sedang,pas,permukaan terkelupas
+246,D00,,sedang,longgar,
+247,D20,NONE,rendah,longgar,tekstur kasar luas
+248,NONE,D20,rendah,tidak_jelas,
+249,D40,NONE,rendah,longgar,ada bayangan di sisi kanan
+250,D20,,tinggi,pas,
+251,D40,NONE,rendah,tidak_jelas,
+252,NONE,D40,rendah,tidak_jelas,
+253,D40,,tinggi,longgar,
+254,D20,D00,tinggi,pas,
+255,D40,,tinggi,pas,
+256,D40,D20,rendah,tidak_jelas,gelap
+257,D00,D80,sedang,pas,retak di tepi strip aspal gelap
+258,D40,,sedang,pas,
+259,D20,D00,sedang,pas,
+260,D40,NONE,rendah,longgar,tanah merah dengan tepi aspal terputus
+261,NONE,D20,rendah,tidak_jelas,gelap
+262,NONE,D20,rendah,tidak_jelas,gelap; ada pantulan
+263,D20,D10,tinggi,pas,
+264,D40,,sedang,pas,cekungan di jalan tanah
+265,D20,D10,sedang,pas,retak melintang dengan jaringan di tengah
+266,D20,,tinggi,pas,
+267,NONE,D20,rendah,tidak_jelas,
+268,D40,,sedang,pas,lubang kecil
+269,D20,,tinggi,pas,
+270,NONE,D20,rendah,tidak_jelas,gelap
+271,D00,,rendah,longgar,gelap dan berderau
+272,D20,,tinggi,longgar,kotak juga memuat marka
+273,D00,,tinggi,pas,
+274,D40,,sedang,pas,cekungan di jalan tanah
+275,NONE,D00,rendah,tidak_jelas,gelap
+276,D00,,tinggi,pas,
+277,D40,D10,sedang,pas,
+278,D40,NONE,rendah,longgar,
+279,D20,D40,rendah,longgar,
+280,D00,D40,sedang,pas,
+281,D00,,sedang,longgar,
+282,D20,D00,sedang,pas,
+283,D40,,sedang,pas,
+284,D00,,rendah,longgar,garis diagonal samar
+285,NONE,D20,rendah,tidak_jelas,gelap
+286,D40,,tinggi,pas,
+287,D20,NONE,rendah,longgar,
+288,D40,,sedang,longgar,
+289,D10,D00,sedang,pas,retak pendek melintang terhadap garis tepi
+290,D00,,tinggi,pas,
+291,D40,D00,sedang,pas,cekungan memanjang
+292,NONE,D00,rendah,tidak_jelas,gelap
+293,D40,NONE,rendah,tidak_jelas,
+294,D00,,sedang,longgar,
+295,NONE,D20,rendah,tidak_jelas,kotak banyak memuat kap mobil
+296,D00,D40,sedang,longgar,ada lubang kecil di kiri atas
+297,D00,D20,sedang,longgar,garis sambungan memanjang
+298,NONE,D40,rendah,tidak_jelas,buram dan gelap
+299,NONE,D20,rendah,tidak_jelas,marka aus dan bayangan
+300,D00,,sedang,longgar,retak sangat halus
+301,NONE,D10,rendah,tidak_jelas,
+302,NONE,D20,rendah,tidak_jelas,
+303,D40,D00,sedang,longgar,
+304,D40,NONE,rendah,longgar,permukaan tidak rata
+305,D40,,sedang,longgar,
+306,D40,,sedang,pas,cekungan gelap di tepi jalan
+307,D40,,sedang,pas,lubang sangat kecil
+308,D20,D00,tinggi,longgar,kotak memuat trotoar dan manhole
+309,D40,,sedang,pas,
+310,NONE,D20,rendah,tidak_jelas,
+311,NONE,D20,rendah,tidak_jelas,
+312,NONE,D00,rendah,tidak_jelas,gelap
+313,D40,,tinggi,pas,
+314,D20,,tinggi,pas,
+315,D40,,tinggi,pas,
+316,D40,,sedang,pas,
+317,D20,,tinggi,pas,
+318,D20,,tinggi,pas,
+319,NONE,D40,rendah,tidak_jelas,
+320,NONE,D20,rendah,tidak_jelas,gelap
+321,D20,,tinggi,longgar,
+322,D40,NONE,rendah,tidak_jelas,gelap
+323,D20,D40,tinggi,pas,di dalam kotak juga ada lubang kecil
+324,D00,D20,rendah,longgar,tepi atau sambungan lapisan
+325,NONE,D40,rendah,tidak_jelas,buram dan gelap
+326,D40,D20,sedang,pas,permukaan terkelupas
+327,D20,D00,rendah,longgar,retak memanjang di tengah dan noda basah
+328,D20,,sedang,longgar,
+329,D00,D20,sedang,longgar,garis sambungan memanjang
+330,D40,,sedang,longgar,lubang kecil di kanan atas kotak besar
+331,D40,,sedang,pas,
+332,D40,,sedang,pas,permukaan terkelupas
+333,NONE,D40,rendah,tidak_jelas,
+334,D20,D40,sedang,pas,
+335,D40,D00,tinggi,pas,
+336,D20,D00,sedang,pas,
+337,D20,D10,sedang,longgar,banyak retak melintang di sekitar marka
+338,D20,,tinggi,pas,
+339,D20,,tinggi,pas,
+340,D00,D20,sedang,longgar,
+341,D20,NONE,rendah,tidak_jelas,gelap
+342,D00,NONE,rendah,tidak_jelas,
+343,D00,,tinggi,pas,
+344,D40,D20,sedang,pas,
+345,D40,,sedang,pas,lubang kecil
+346,D00,,sedang,longgar,

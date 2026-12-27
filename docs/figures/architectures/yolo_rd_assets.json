@@ -1,0 +1,30 @@
+{
+  "selection": "user_provided_png",
+  "active_png": "latex/buku-ta-template/gambar/arsitektur_yolo_rd_yaml.png",
+  "active_png_sha256": "75548f06514a2128b964240e20f64a9b0e280373b2f4d50966e052ac14aed60b",
+  "dimensions": [
+    1200,
+    1215
+  ],
+  "source_attachment": "codex-clipboard-9353c4fa-7574-414d-8d63-7ee6428b0236.png",
+  "operation": "Byte-for-byte replacement from user-selected attachment; no image editing or resampling",
+  "preserved_previous_png": {
+    "source": "latex/buku-ta-template/gambar/arsitektur_yolo_rd_yaml.png",
+    "destination": "docs/archive/architecture-figures/arsitektur_yolo_rd_yaml.generated.png",
+    "sha256": "46d91a481b47f5c1103e9241e4c0ac097f9731da96b160d94020a96e440b91da",
+    "operation": "preserved copy before replacement"
+  },
+  "preserved_vectors": [
+    {
+      "path": "latex/buku-ta-template/gambar/arsitektur_yolo_rd_yaml.svg",
+      "sha256": "00d24a16274ffde0eb58e8af40fb5e62fc6e148b367231bd11911afbd215aeb4",
+      "status": "preserved unchanged; earlier generated vector layout"
+    },
+    {
+      "path": "latex/buku-ta-template/gambar/arsitektur_yolo_rd_yaml.pdf",
+      "sha256": "6e3aa9690e9c165fc944964bcd2894517d67752c435752f5464128a35dcab4c1",
+      "status": "preserved unchanged; earlier generated vector layout"
+    }
+  ],
+  "note": "Selected PNG is a user-edited layout. Earlier SVG/PDF are preserved and need not visually match it."
+}

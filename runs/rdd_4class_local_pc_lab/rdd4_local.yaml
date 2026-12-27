@@ -1,0 +1,10 @@
+path: D:/Faaris/Project-TA/road-damage-detection-ta/data/NRDD-2024/RDD_4class
+train: train/images
+val: val/images
+test: test/images
+nc: 4
+names:
+- Longitudinal_Crack
+- Transverse_Crack
+- Alligator_Crack
+- Pothole

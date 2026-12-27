@@ -1,0 +1,32 @@
+# Sumber modul dan referensi buku TA
+
+Pemetaan ini membedakan sumber operasi dasar, rancangan arsitektur pada paper kerusakan jalan, dan implementasi lokal yang dievaluasi. Buku memakai 28 referensi tersitasi (sebelumnya 17); Bab I–III memakai 27, dibandingkan 23 pada Bab I–III proposal. Penambahan berjumlah 11 karya berbeda, seluruhnya dipanggil dalam naskah, tanpa `nocite` untuk menambah jumlah pustaka.
+
+## Sumber modul
+
+| Komponen | Sumber dasar terverifikasi | Rancangan pada paper kerusakan jalan dan batas atribusi |
+|---|---|---|
+| BoT | Srinivas dkk., [Bottleneck Transformers for Visual Recognition](https://openaccess.thecvf.com/content/CVPR2021/html/Srinivas_Bottleneck_Transformers_for_Visual_Recognition_CVPR_2021_paper.html), CVPR 2021; `srinivas2021botnet` | Zeng–Zhong menggabungkan gagasan BoTNet dengan C2f menjadi BoT. PDF PD halaman 2–3; referensi [35] pada halaman 14. |
+| C2fGhost | Han dkk., [GhostNet](https://openaccess.thecvf.com/content_CVPR_2020/html/Han_GhostNet_More_Features_From_Cheap_Operations_CVPR_2020_paper.html), CVPR 2020; `han2020ghostnet` sudah ada | Adaptasi C2f dengan GhostBottleneck dijelaskan Zeng–Zhong, halaman 6–7, referensi [37]. GhostNet tidak dihitung sebagai sumber baru. |
+| LSKA pada YOLOv8-PD | Li dkk., [Large Selective Kernel Network for Remote Sensing Object Detection](https://openaccess.thecvf.com/content/ICCV2023/html/Li_Large_Selective_Kernel_Network_for_Remote_Sensing_Object_Detection_ICCV_2023_paper.html), ICCV 2023; `li2023lsknet` | Paper PD menyebut LSKA, tetapi referensi [36] adalah LSKNet (arXiv 2303.09030), bukan paper *Large Separable Kernel Attention* dari Lau dkk. Teori buku membahas pemilihan konteks spasial; susunan LSKA PD tetap disitasi ke Zeng–Zhong. Tidak diasumsikan identik dengan LSKNet atau modul Lau. |
+| LSCD-Head dan GroupNorm | Wu–He, [Group Normalization](https://openaccess.thecvf.com/content_ECCV_2018/html/Yuxin_Wu_Group_Normalization_ECCV_2018_paper.html), ECCV 2018; `wu2018groupnorm` | LSCD-Head diajukan Zeng–Zhong, halaman 7/Gambar 11, dengan shared convolution, GroupNorm dan scale layer. Tidak dibuat sitasi seolah terdapat paper LSCD-Head terpisah. |
+| SOM / star operation | Ma dkk., [Rewrite the Stars](https://openaccess.thecvf.com/content/CVPR2024/html/Ma_Rewrite_the_Stars_CVPR_2024_paper.html), CVPR 2024; `ma2024stars` | Wang dkk. memakai gagasan star operation pada SOM; PDF RD halaman 3/6 dan referensi [22], mekanisme halaman 7–8. |
+| MAF dan ARM | Xiyang Dai dkk., [Dynamic Head](https://openaccess.thecvf.com/content/CVPR2021/html/Dai_Dynamic_Head_Unifying_Object_Detection_Heads_With_Attentions_CVPR_2021_paper.html), CVPR 2021; `dai2021dynamichead` | Wang dkk. merujuk Dynamic Head pada [23], lalu mengajukan MAF dan menjelaskan ARM pada halaman 8–9. ARM tidak disamakan dengan ARM BiSeNet, ECA, SimAM atau implementasi Dynamic Head lengkap. |
+| Operasi deformable convolution pada ARM | Jifeng Dai dkk., [Deformable Convolutional Networks](https://openaccess.thecvf.com/content_iccv_2017/html/Dai_Deformable_Convolutional_Networks_ICCV_2017_paper.html), ICCV 2017; `dai2017deformable` | Sumber operasi sampling dengan offset terpelajari; berbeda dari sumber [23] yang dikutip Wang. Implementasi lokal memakai DeformConv2d dan offset predictor. |
+| WTConv dan WT-Head | Finder dkk., [Wavelet Convolutions for Large Receptive Fields](https://link.springer.com/chapter/10.1007/978-3-031-72949-2_21), ECCV 2024; `finder2024wtconv` | WTConv berasal dari Finder; WT-Head adalah integrasi pada YOLO-RD oleh Wang, halaman 10–11, referensi [24]. Gunakan tahun 2024 menurut penerbit, bukan 2025 yang tercetak pada referensi RD. |
+| SimAM pada RDD-YOLO | Yang dkk., [SimAM](https://proceedings.mlr.press/v139/yang21o.html), ICML/PMLR 139, 2021; `yang2021simam` | Sumber atensi tanpa parameter terlatih yang sudah disebut dalam pembahasan RDD-YOLO. Tidak dinyatakan sebagai modul model lokal PD/RD. |
+
+Rujukan rancangan arsitektur tetap [Zeng–Zhong, YOLOv8-PD](https://doi.org/10.1038/s41598-024-62933-z) dan [Wang dkk., YOLO-RD](https://doi.org/10.3390/s25051442). PDF lokal: [PD](../../latex/refference/02_YOLOv8‑PD%20an%20improved%20road.pdf), [RD](../../latex/refference/04_YOLO%20RD%20A%20Road%20Damage%20Detection%20Method%20for%20Effective.pdf). Nomor halaman di atas adalah halaman PDF, dimulai dari 1. Teks PD berbentuk gambar dan dibaca dengan OCR; metadata sumber dasarnya diverifikasi melalui publikasi primer.
+
+## Sumber pelengkap
+
+- **Focal Loss:** Lin dkk., [Focal Loss for Dense Object Detection](https://openaccess.thecvf.com/content_iccv_2017/html/Lin_Focal_Loss_for_ICCV_2017_paper.html), ICCV 2017, halaman 2980–2988; `lin2017focal`. Mendukung kalimat pembeda dari effective-number weighting. Tidak mengubah loss eksperimen: tetap weighted classification BCE, beta 0,999. Cui 2019 sudah tersitasi sebelumnya.
+- **Akuisisi citra jalan dengan ponsel:** Maeda dkk., [paper arXiv 1801.09454](https://arxiv.org/abs/1801.09454), 2018; `maeda2018smartphone`. Menggunakan judul/metadata versi preprint yang sama dengan PDF lokal `17_Maeda2018_smartphone_RDD.pdf`; tidak mencampurkannya dengan judul versi jurnal yang berbeda.
+- **Perbandingan detektor jalan:** Mandal dkk., [IEEE Big Data 2020](https://ieeexplore.ieee.org/abstract/document/9378047/), DOI 10.1109/BigData50022.2020.9378047; `mandal2020deep`. Sumber dari proposal dipakai kembali pada penelitian terkait, dengan narasi tentang perbandingan backbone/citra lintas negara dan tanpa mengambil angka hasilnya sebagai pembanding langsung eksperimen ini.
+
+## Penerapan dan verifikasi
+
+- Bab II menambahkan dasar teori singkat dan atribusi modul; Bab III menambahkan sitasi dan keterangan operasi ARM lokal. Rincian numerik eksperimen, persamaan, gambar, dan tabel tidak diubah.
+- BoTNet/LSKNet memakai pagination versi CVF beserta URL CVF, tanpa DOI yang pagination IEEE-nya berbeda. GroupNorm dan WTConv memakai metadata penerbit. Semua 11 entri baru tersedia dalam `latex/buku-ta-template/References.bib`.
+- Implementasi lokal tetap merupakan rekonstruksi. Fusi tambahan RD tetap Upsample → Concat → Conv 1×1, berbeda dari weighted-sum MAF pada paper. Tidak ada inferensi, pelatihan, atau perubahan executable.
+- Snapshot sebelum perubahan dan hash ada pada [manifest](../../latex/buku-ta-template/build/referensi-modul/manifest.json); kompilasi dan pemeriksaan akhir pada [verification.json](../../latex/buku-ta-template/build/referensi-modul/qa/verification.json).

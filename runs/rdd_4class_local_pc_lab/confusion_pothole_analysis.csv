@@ -1,0 +1,2 @@
+model,n_confusion_images,n_gt_manhole,n_pred_pothole_on_manhole_imgs,fp_pothole_rate_manhole,n_gt_patchy_road,n_pred_pothole_on_patchy_road_imgs,fp_pothole_rate_patchy_road,n_gt_confusion_obj,n_pred_pothole_on_confusion_imgs,fp_pothole_rate
+yolov26n_4cls_class_weights,272,321,51,0.1589,69,13,0.1884,390,58,0.1487

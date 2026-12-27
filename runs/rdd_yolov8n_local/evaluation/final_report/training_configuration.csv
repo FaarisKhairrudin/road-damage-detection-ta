@@ -1,0 +1,11 @@
+model,regime,args_path,epochs,patience,batch,imgsz,optimizer,seed,amp,workers,warmup_bias_lr,weight_decay,cos_lr,mosaic,mixup,fliplr,translate,scale,degrees
+yolov8n,source_six,runs/rdd_yolov8n_local/experiments/yolov8n_class_weight/args.yaml,300,40,16,640,auto,42,True,0,0.1,0.0005,True,1.0,0.05,0.5,0.1,0.5,0.0
+yolov8n,source_four,runs/rdd_4class_local/experiments/yolov8n_4cls_class_weights/args.yaml,300,40,16,640,auto,42,True,0,0.1,0.0005,True,1.0,0.05,0.5,0.1,0.5,0.0
+yolov12n,source_six,runs/rdd_yolov8n_local/experiments/yolov12n_class_weight/args.yaml,300,40,16,640,auto,42,True,0,0.1,0.0005,True,1.0,0.05,0.5,0.1,0.5,0.0
+yolov12n,source_four,runs/rdd_4class_local/experiments/yolov12n_4cls_class_weights/args.yaml,300,40,16,640,auto,42,True,0,0.1,0.0005,True,1.0,0.05,0.5,0.1,0.5,0.0
+yolov26n,source_six,runs/rdd_yolov8n_local/experiments/yolov26n_class_weight/args.yaml,300,40,16,640,auto,42,True,0,0.1,0.0005,True,1.0,0.05,0.5,0.1,0.5,0.0
+yolov26n,source_four,runs/rdd_4class_local/experiments/yolov26n_4cls_class_weights/args.yaml,300,40,16,640,auto,42,True,0,0.1,0.0005,True,1.0,0.05,0.5,0.1,0.5,0.0
+yolov8_pd,source_six,runs/rdd_yolov8n_local/experiments/yolov8_pd_class_weight/args.yaml,300,40,16,640,auto,42,False,0,0.1,0.0005,True,1.0,0.05,0.5,0.1,0.5,0.0
+yolov8_pd,source_four,runs/rdd_4class_local/experiments/yolov8_pd_4cls_class_weights/args.yaml,300,40,16,640,auto,42,True,0,0.1,0.0005,True,1.0,0.05,0.5,0.1,0.5,0.0
+yolo_rd,source_six,runs/rdd_yolov8n_local/experiments/yolo_rd_class_weight/args.yaml,300,40,16,640,auto,42,False,0,0.1,0.0005,True,1.0,0.05,0.5,0.1,0.5,0.0
+yolo_rd,source_four,runs/rdd_4class_local/experiments/yolo_rd_4cls_class_weights/args.yaml,300,40,16,640,auto,42,True,4,0.0,0.0005,True,1.0,0.05,0.5,0.1,0.5,0.0

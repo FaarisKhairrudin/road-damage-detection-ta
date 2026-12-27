@@ -1,0 +1,6 @@
+path: /mnt/Data/01_Akademik/TA-Project/runs/rdd_yolov8n_local/indonesia_remapped
+train: test/images
+test: test/images
+val: valid/images
+nc: 6
+names: ['Longitudinal_Crack', 'Transverse_Crack', 'Alligator_Crack', 'Pothole', 'manhole', 'patchy_road']
