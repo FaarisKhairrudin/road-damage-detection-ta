@@ -87,6 +87,7 @@ Eksekusi V4 selesai pada GPU RTX 3050 dengan 1.302 embedding (256 dimensi). Bund
 | FPS final buku, lima putaran di RTX 4070 SUPER | `code/08_fps_benchmark.ipynb`; hasil di `code/fps_benchmark/results/` (berkas RTX 3050 hanya pembanding, tidak dipakai di buku); bobot di `code/fps_benchmark/weights/`; branch GitHub `fps-benchmark` |
 | Validasi ulang hasil buku (untuk demo sidang) | `code/09_validasi_hasil.ipynb`; pilih `MODEL` dan `PENGUJIAN` di sel konfigurasi. Mencakup uji sumber, per negara, latih empat kelas, dan Kabupaten Bandung. Keluaran di `runs/validasi_ulang/` |
 | Uji tambahan bobot empat kelas pada Kabupaten Bandung (tidak masuk buku) | `code/10_bandung_bobot_4kelas.py`; hasil di `runs/validasi_ulang/bandung_bobot_4kelas/` |
+| Camera-ready ISRITI bernama penulis, belum memuat revisi reviewer dan belum diunggah | [ISRITI_Camera_Ready.pdf](../latex/ISRITI-submission/hasil/ISRITI_Camera_Ready.pdf); source `latex/ISRITI-submission/camera-ready.tex`, kompilasi `bash compile-camera-ready.sh`; cadangan di `latex/ISRITI-submission/build/camera-ready/backup-2026-12-30/` |
 | Catatan camera-ready ISRITI, FPS belum diperbarui | [CATATAN-CAMERA-READY.md](../latex/ISRITI-submission/CATATAN-CAMERA-READY.md) |
 | Submission ISRITI | [README](../latex/ISRITI-submission/README.md); `cd latex/ISRITI-submission && bash compile-review-revised.sh` |
 | PDF submission aktif | [ISRITI_Review_Anonymous_Layout_Revised.pdf](../latex/ISRITI-submission/hasil/ISRITI_Review_Anonymous_Layout_Revised.pdf), enam halaman; snapshot dipertahankan |
